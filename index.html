@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salário e despesas</title>
+<meta name="description" content="Veja quanto por cento do seu salário vai para cada despesa. Nada é salvo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#050407; --panel:#0e0b10; --line:#2b2330;
+  --pink:#ff8fc9; --pink-2:#ff6eb4; --pink-3:#ff3d9a; --pink-4:#ffc2e6; --pink-5:#d92d86;
+  --text:#f6edf1; --muted:#a8979f; --warn:#ffb0c8;
+  --display:'Unbounded','Arial Black',system-ui,sans-serif;
+  --body:'Sora',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{
+  margin:0;min-height:100vh;color:var(--text);font-family:var(--body);font-weight:300;line-height:1.55;
+  background:
+    radial-gradient(60rem 30rem at 85% -10%,rgba(255,95,175,.14),transparent 60%),
+    linear-gradient(rgba(255,95,175,.035) 1px,transparent 1px) 0 0/48px 48px,
+    linear-gradient(90deg,rgba(255,95,175,.035) 1px,transparent 1px) 0 0/48px 48px,
+    var(--ink);
+}
+main{max-width:860px;margin:0 auto;padding:56px 22px 72px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(1.7rem,5.2vw,3rem);line-height:1.1;letter-spacing:-.03em;margin:0 0 14px;color:var(--pink);text-shadow:0 0 22px rgba(255,95,175,.55)}
+.lead{max-width:46ch;color:var(--muted);margin:0 0 44px}
+
+.salary{display:flex;align-items:center;gap:14px;border:1px solid var(--line);background:var(--panel);border-radius:22px;padding:18px 22px;transition:border-color .2s,box-shadow .2s}
+.salary:focus-within{border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,95,175,.12),0 0 40px rgba(255,95,175,.18)}
+.salary label{font-size:.95rem;color:var(--muted);white-space:nowrap}
+.salary input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--pink);font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,5vw,2.4rem);text-align:right}
+select{background:var(--ink);color:var(--pink);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;font-size:.9rem}
+
+.bar-wrap{margin:34px 0 10px}
+.bar{display:flex;height:44px;border-radius:999px;overflow:hidden;border:1px solid var(--line);background:repeating-linear-gradient(135deg,#120e14 0 8px,#17121a 8px 16px)}
+.seg{height:100%;box-shadow:0 0 18px rgba(255,95,175,.35);min-width:0;transition:width .45s cubic-bezier(.2,.8,.2,1);border-right:2px solid var(--ink)}
+.seg:last-child{border-right:0}
+.summary{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:16px;color:var(--muted);font-size:.95rem}
+.summary b{font-family:var(--display);font-weight:400;color:var(--pink);font-size:1.15rem;margin-left:6px}
+.summary .over b{color:var(--warn)}
+#alert{margin:10px 0 0;color:var(--warn);min-height:1.5em;font-size:.95rem}
+
+.rows{display:grid;gap:10px;margin-top:26px}
+.row{display:grid;grid-template-columns:14px 1fr 150px 92px 36px;align-items:center;gap:12px;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:12px 14px}
+.dot{width:14px;height:14px;border-radius:50%}
+.row input{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--text);font:inherit;padding:6px 2px;outline:0;border-radius:0}
+.row input:focus{border-bottom-color:var(--pink)}
+.row input.amt{text-align:right}
+.pct{font-family:var(--display);font-size:1.05rem;text-align:right;color:var(--pink)}
+.rm{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--muted);font-size:1.1rem;cursor:pointer}
+.rm:hover{color:var(--ink);background:var(--pink);border-color:var(--pink)}
+.add{margin-top:16px;box-shadow:0 0 24px rgba(255,95,175,.45);background:var(--pink);color:var(--ink);border:0;border-radius:999px;padding:13px 26px;font:600 .95rem var(--body);cursor:pointer;transition:background .2s,transform .2s}
+.add:hover{background:var(--pink-4)}
+.add:active{transform:scale(.97)}
+footer{margin-top:48px;color:var(--muted);font-size:.85rem}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+@media (max-width:620px){
+  .row{grid-template-columns:14px 1fr 36px;grid-template-areas:"d n r" "d a p"}
+  .row .dot{grid-area:d}.row .nm{grid-area:n}.row .amt{grid-area:a}.row .pct{grid-area:p}.row .rm{grid-area:r}
+  .salary{flex-wrap:wrap}.salary input{flex-basis:100%;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Para onde vai o seu salário?</h1>
+  <p class="lead">Informe o salário e suas despesas. A calculadora mostra quanto por cento cada uma ocupa. Nada é salvo: os valores ficam só nesta página.</p>
+
+  <div class="salary">
+    <label for="salary">Salário</label>
+    <select id="cur" aria-label="Moeda">
+      <option value="BRL">R$</option><option value="EUR">€</option><option value="USD">US$</option>
+    </select>
+    <input id="salary" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off">
+  </div>
+
+  <div class="bar-wrap">
+    <div class="bar" id="bar" role="img" aria-label="Divisão do salário entre as despesas"></div>
+    <div class="summary">
+      <span>Gasto<b id="spentPct">0%</b></span>
+      <span>Total<b id="spentVal">0,00</b></span>
+      <span id="left">Sobra<b id="leftVal">0,00</b></span>
+    </div>
+    <p id="alert" aria-live="polite"></p>
+  </div>
+
+  <div class="rows" id="rows"></div>
+  <button class="add" id="add" type="button">Adicionar despesa</button>
+
+  <footer>Os cálculos acontecem no seu navegador. Ao fechar ou recarregar a página, tudo é apagado.</footer>
+</main>
+
+<script>
+(function(){
+  var COLORS=['#ff8fc9','#ff3d9a','#ffc2e6','#d92d86','#ff6eb4','#a3216a'];
+  var rowsEl=document.getElementById('rows'), barEl=document.getElementById('bar');
+  var salaryEl=document.getElementById('salary'), curEl=document.getElementById('cur');
+  var count=0;
+
+  function parse(v){
+    v=String(v||'').replace(/[^\d.,]/g,'');
+    if(v.indexOf(',')>-1) v=v.replace(/\./g,'').replace(',','.');
+    var n=parseFloat(v); return isFinite(n)&&n>0?n:0;
+  }
+  function money(n){
+    return new Intl.NumberFormat('pt-BR',{style:'currency',currency:curEl.value}).format(n);
+  }
+  function pct(n){
+    return new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1}).format(n)+'%';
+  }
+
+  function addRow(name){
+    var i=count++, color=COLORS[i%COLORS.length];
+    var row=document.createElement('div'); row.className='row';
+    row.innerHTML='<span class="dot"></span>'+
+      '<input class="nm" type="text" placeholder="Nome da despesa" aria-label="Nome da despesa">'+
+      '<input class="amt" type="text" inputmode="decimal" placeholder="0,00" aria-label="Valor da despesa" autocomplete="off">'+
+      '<span class="pct">0%</span>'+
+      '<button class="rm" type="button" aria-label="Remover despesa">×</button>';
+    row.querySelector('.dot').style.background=color;
+    row.querySelector('.nm').value=name||'';
+    row._color=color;
+    row.querySelector('.rm').onclick=function(){row.remove();calc();};
+    rowsEl.appendChild(row);
+    return row;
+  }
+
+  function calc(){
+    var salary=parse(salaryEl.value), rows=[].slice.call(rowsEl.children), total=0, items=[];
+    rows.forEach(function(r){
+      var v=parse(r.querySelector('.amt').value); total+=v;
+      items.push({row:r,v:v});
+    });
+    items.forEach(function(it){
+      it.row.querySelector('.pct').textContent=salary?pct(it.v/salary*100):'—';
+    });
+    var over=salary>0&&total>salary, base=Math.max(salary,total);
+    barEl.innerHTML='';
+    if(base>0){
+      items.forEach(function(it){
+        if(!it.v) return;
+        var s=document.createElement('div'); s.className='seg';
+        s.style.background=it.row._color; s.style.width=(it.v/base*100)+'%';
+        s.title=(it.row.querySelector('.nm').value||'Despesa')+': '+pct(it.v/base*100);
+        barEl.appendChild(s);
+      });
+    }
+    document.getElementById('spentVal').textContent=money(total);
+    document.getElementById('spentPct').textContent=salary?pct(total/salary*100):'0%';
+    var left=salary-total;
+    document.getElementById('leftVal').textContent=money(Math.max(left,0));
+    document.getElementById('left').className=over?'over':'';
+    document.getElementById('alert').textContent=over?
+      'As despesas passam do salário em '+money(total-salary)+'.':
+      (!salary&&total>0?'Informe o salário para ver os percentuais.':'');
+  }
+
+  document.getElementById('add').onclick=function(){addRow('').querySelector('.nm').focus();};
+  document.addEventListener('input',calc);
+  curEl.addEventListener('change',calc);
+  ['Aluguel','Alimentação','Transporte'].forEach(addRow);
+  calc();
+})();
+</script>
+</body>
+</html>
