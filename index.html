@@ -55,9 +55,22 @@ h2{font-family:var(--display);font-weight:600;font-size:clamp(1.2rem,3.4vw,1.7re
 .ringc span{color:var(--muted);font-size:.78rem;max-width:12ch}
 .big{font-family:var(--display);font-weight:600;font-size:clamp(1.7rem,5vw,2.6rem);color:var(--pink);text-shadow:0 0 22px rgba(255,95,175,.5);line-height:1.1}
 .run p{color:var(--muted);margin:12px 0 0;max-width:34ch}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .stat b{display:block;font-family:var(--display);font-weight:400;font-size:1.1rem;color:var(--pink);word-break:break-word}
 .stat span{color:var(--muted);font-size:.82rem}
+.stat.total{border-color:rgba(255,95,175,.55);box-shadow:0 0 28px rgba(255,95,175,.18)}
+.stat.total b{font-weight:600;font-size:1.35rem;text-shadow:0 0 16px rgba(255,95,175,.5)}
+.ib{display:inline-flex;align-items:center;gap:8px;padding:9px 16px}
+.ib[hidden]{display:none}
+.ib svg{width:18px;height:18px}
+.dbars{display:flex;align-items:flex-end;gap:3px}
+.dbars>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;cursor:pointer;font-size:.68rem;color:var(--muted)}
+.dbars .bw{display:flex;align-items:flex-end;width:100%;height:140px}
+.dbars i{display:block;width:100%;border-radius:5px 5px 0 0;background:#5a2a45;min-height:2px;transition:background .2s}
+.dbars>div:hover i,.dbars .td i{background:var(--pink)}
+.dbars .mx i{background:var(--pink-3);box-shadow:0 0 16px rgba(255,61,154,.7)}
+.dbars span{height:1em;white-space:nowrap}
+.dread{margin:12px 0 0;color:var(--muted);font-size:.9rem;min-height:1.5em}
 .rk{display:grid;grid-template-columns:130px 1fr 120px;gap:12px;align-items:center;margin:11px 0;font-size:.9rem}
 .rk em{font-style:normal;text-align:right;color:var(--pink)}
 .track{height:12px;border-radius:99px;background:#1b141e;overflow:hidden}
@@ -119,8 +132,14 @@ input.amt{text-align:right}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .chip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.88rem;background:var(--panel)}
 .chip b{font-family:var(--display);font-weight:400;color:var(--pink);font-size:.85rem}
-.entry{display:grid;grid-template-columns:14px 54px 1fr auto 36px;align-items:center;gap:12px;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:9px 14px;font-size:.92rem}
+.entry{display:grid;grid-template-columns:14px 54px 1fr auto auto 34px 34px;align-items:center;gap:12px;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:9px 14px;font-size:.92rem}
 .entry .d{color:var(--muted)}
+.entry .rm{width:34px;height:34px;padding:0}
+.entry .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rm svg{width:15px;height:15px}
+.ed{display:inline-grid;place-items:center}
+.entry.editing{border-color:var(--pink);box-shadow:0 0 22px rgba(255,95,175,.25)}
+.acts{display:flex;gap:10px;align-items:center}
 .entry .s{color:var(--muted);font-size:.85rem}
 .entry .v{font-family:var(--display);font-size:.9rem;color:var(--pink)}
 .empty{color:var(--muted);font-size:.92rem;margin:0}
@@ -133,8 +152,10 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
   .salary{flex-wrap:wrap}.salary input{flex-basis:100%;text-align:left}
   .dform{grid-template-columns:1fr 1fr}
   .dform .wide{grid-column:1/-1}
-  .entry{grid-template-columns:14px 1fr auto 36px;grid-template-areas:"d t v r" "d m m m"}
-  .entry .dot{grid-area:d}.entry .t{grid-area:t}.entry .v{grid-area:v}.entry .rm{grid-area:r}.entry .m{grid-area:m}
+  .dform .acts{grid-column:1/-1}
+  .entry{gap:8px;grid-template-columns:14px 40px 1fr auto 32px 32px;grid-template-areas:"o t t v e r" "o dd m m m m"}
+  .entry .rm{width:32px;height:32px}
+  .entry .dot{grid-area:o}.entry .d{grid-area:dd}.entry .t{grid-area:t}.entry .v{grid-area:v}.entry .m{grid-area:m}.entry .rm{grid-area:r}.entry .ed{grid-area:e}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -151,8 +172,10 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
       <button class="tab" role="tab" id="t-dash" aria-controls="p-dash" aria-selected="false" tabindex="-1" type="button">Dashboard</button>
     </div>
     <label class="mon">Mês <input id="mon" type="month"></label>
-    <button class="btn ghost" id="install" type="button" hidden>Instalar app</button>
+    <button class="btn ghost ib" id="install" type="button" aria-label="Instalar app" title="Instalar app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg><span>Instalar</span></button>
   </div>
+
+  <p class="empty" id="hint" hidden style="margin:-14px 0 28px;color:var(--pink)"></p>
 
   <div class="panel" id="p-calc" role="tabpanel" aria-labelledby="t-calc">
   <div class="salary">
@@ -183,12 +206,13 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     <h2>Gastos do dia a dia</h2>
     <p class="empty">Registre cada gasto com data e segmento. O mês mostrado é o escolhido no alto da página.</p>
 
-    <div class="dform">
+    <p class="empty" id="editNote" hidden style="margin-top:22px;color:var(--pink)">Editando um gasto. Altere os campos e toque em Salvar alteração.</p>
+    <div class="dform" id="dform">
       <label>Data<input id="dDate" type="date"></label>
       <label>Segmento<input id="dSeg" class="f" list="segs" placeholder="Ex.: Alimentação" autocomplete="off"></label>
       <label class="wide">Descrição<input id="dDesc" class="f" placeholder="Ex.: Supermercado" autocomplete="off"></label>
       <label>Valor<input id="dAmt" class="f amt" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
-      <button class="btn" id="dAdd" type="button">Registrar</button>
+      <div class="acts"><button class="btn" id="dAdd" type="button">Registrar</button><button class="btn ghost" id="dCancel" type="button" hidden>Cancelar</button></div>
     </div>
     <datalist id="segs"><option>Alimentação</option><option>Transporte</option><option>Lazer</option><option>Saúde</option><option>Casa</option><option>Compras</option><option>Outros</option></datalist>
 
@@ -207,7 +231,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     <div class="dash" id="dash"></div>
   </div>
 
-  <footer><p id="ios" hidden style="margin:0 0 12px;color:var(--pink)">Para instalar no iPhone ou iPad: toque em Compartilhar e depois em Adicionar à Tela de Início.</p>Nenhum servidor recebe seus dados. Eles ficam salvos só neste navegador, neste aparelho. Para guardar uma cópia ou levar para outro aparelho, use Exportar e Importar backup.</footer>
+  <footer>Nenhum servidor recebe seus dados. Eles ficam salvos só neste navegador, neste aparelho. Para guardar uma cópia ou levar para outro aparelho, use Exportar e Importar backup.</footer>
 </main>
 
 <script>
@@ -216,7 +240,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
   var KEY='salario-despesas-v1';
   var $=function(id){return document.getElementById(id)};
   var rowsEl=$('rows'), barEl=$('bar'), salaryEl=$('salary'), curEl=$('cur'), monEl=$('mon');
-  var daily=[], count=0;
+  var daily=[], count=0, editId=null;
 
   function parse(v){
     v=String(v||'').replace(/[^\d.,]/g,'');
@@ -238,7 +262,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}
   }
   function apply(st){
-    st=st||{};
+    st=st||{}; if(editId) endEdit();
     salaryEl.value=st.salary||''; curEl.value=st.cur||'BRL';
     rowsEl.innerHTML=''; count=0;
     var fixed=Array.isArray(st.fixed)&&st.fixed.length?st.fixed:[{n:'Aluguel'},{n:'Alimentação'},{n:'Transporte'}];
@@ -292,19 +316,35 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
       var p=document.createElement('p'); p.className='empty'; p.textContent='Nenhum gasto registrado neste mês.'; box.appendChild(p);
     }
     list.forEach(function(e){
-      var el=document.createElement('div'); el.className='entry';
+      var el=document.createElement('div'); el.className='entry'+(e.id===editId?' editing':'');
       var dot=document.createElement('span'); dot.className='dot'; dot.style.background=segColor(e.s);
       var d=document.createElement('span'); d.className='d'; d.textContent=e.d.slice(8)+'/'+e.d.slice(5,7);
       var t=document.createElement('span'); t.className='t'; t.textContent=e.t||e.s;
       var m=document.createElement('span'); m.className='m s'; m.textContent=e.s;
       var v=document.createElement('span'); v.className='v'; v.textContent=money(e.a);
-      var x=document.createElement('button'); x.className='rm'; x.type='button'; x.textContent='×'; x.setAttribute('aria-label','Remover gasto');
-      x.onclick=function(){daily=daily.filter(function(i){return i.id!==e.id});save();refresh();};
-      el.appendChild(dot); el.appendChild(d); el.appendChild(t); el.appendChild(v); el.appendChild(x);
-      var wrap=el; wrap.insertBefore(m,v);
+      var ed=document.createElement('button'); ed.className='rm ed'; ed.type='button'; ed.title='Editar'; ed.setAttribute('aria-label','Editar gasto');
+      ed.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+      ed.onclick=function(){startEdit(e)};
+      var x=document.createElement('button'); x.className='rm'; x.type='button'; x.textContent='×'; x.title='Remover'; x.setAttribute('aria-label','Remover gasto');
+      x.onclick=function(){if(e.id===editId) endEdit(); daily=daily.filter(function(i){return i.id!==e.id});save();refresh();};
+      [dot,d,t,m,v,ed,x].forEach(function(n){el.appendChild(n)});
       box.appendChild(el);
     });
     return totals;
+  }
+
+  /* ---------- editar gasto ---------- */
+  function startEdit(e){
+    editId=e.id;
+    $('dDate').value=e.d; $('dSeg').value=e.s; $('dDesc').value=e.t;
+    $('dAmt').value=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,useGrouping:false}).format(e.a);
+    $('dAdd').textContent='Salvar alteração'; $('dCancel').hidden=false; $('editNote').hidden=false;
+    refresh();
+    $('dform').scrollIntoView({block:'center'}); $('dAmt').focus();
+  }
+  function endEdit(){
+    editId=null; $('dDesc').value=''; $('dAmt').value='';
+    $('dAdd').textContent='Registrar'; $('dCancel').hidden=true; $('editNote').hidden=true;
   }
 
   /* ---------- cálculo geral ---------- */
@@ -374,11 +414,13 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     var byDay={}, best=null;
     list.forEach(function(e){byDay[e.d]=(byDay[e.d]||0)+e.a; if(!best||e.a>best.a) best=e});
     var dk=Object.keys(byDay).sort(function(a,b){return byDay[b]-byDay[a]})[0];
-    var st=el('div','stats');
+    var st=el('div','stats'), tc=stat(money(total),'total do mês (fixas + dia a dia)');
+    tc.className+=' total'; st.appendChild(tc);
+    st.appendChild(stat(money(fixedTotal),'despesas fixas'));
+    st.appendChild(stat(money(dTotal),'dia a dia · '+list.length+(list.length===1?' gasto':' gastos')));
     st.appendChild(stat(list.length?money(avg):'—','média por dia'));
     st.appendChild(stat(best?money(best.a):'—',best?'maior gasto: '+(best.t||best.s):'maior gasto'));
     st.appendChild(stat(dk?dk.slice(8)+'/'+dk.slice(5,7):'—',dk?'dia mais caro: '+money(byDay[dk]):'dia mais caro'));
-    st.appendChild(stat(String(list.length),'gastos registrados'));
     box.appendChild(st);
 
     /* ranking */
@@ -394,6 +436,23 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
       row.appendChild(el('em',null,salary?pct(r.v/salary*100):money(r.v))); rk.appendChild(row);
     });
     box.appendChild(rk);
+
+    /* total gasto por dia */
+    var dc=el('div','card'), dbars=el('div','dbars'), dbm=0, todayKey=iso(now);
+    var read=el('p','dread','Toque em uma barra para ver o valor do dia.');
+    dc.appendChild(el('h3',null,'Total gasto por dia'));
+    Object.keys(byDay).forEach(function(k){dbm=Math.max(dbm,byDay[k])});
+    for(var dd=1;dd<=dim;dd++){(function(dd){
+      var key=monEl.value+'-'+String(dd).padStart(2,'0'), v=byDay[key]||0;
+      var col=el('div',v&&v===dbm?'mx':(key===todayKey?'td':null)), bw=el('div','bw'), bi=el('i');
+      bi.style.height=Math.max(2,dbm?v/dbm*140:0)+'px'; bw.appendChild(bi);
+      col.appendChild(bw); col.appendChild(el('span',null,(dd===1||dd%5===0)?String(dd):''));
+      col.tabIndex=0; col.title=dd+'/'+m+': '+(v?money(v):'sem gastos');
+      var show=function(){read.textContent=String(dd).padStart(2,'0')+'/'+String(m).padStart(2,'0')+': '+(v?money(v):'sem gastos');};
+      col.onclick=show; col.onfocus=show; col.onmouseenter=show;
+      dbars.appendChild(col);
+    })(dd);}
+    dc.appendChild(dbars); dc.appendChild(read); box.appendChild(dc);
 
     /* calendário de calor + dias da semana */
     var duo=el('div','duo'), cal=el('div','card'), cg=el('div','cal');
@@ -453,11 +512,18 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     var a=parse($('dAmt').value);
     if(!a){$('dAmt').focus();return;}
     var d=$('dDate').value||iso(new Date());
-    daily.push({id:String(Date.now())+Math.random().toString(36).slice(2,6),d:d,s:$('dSeg').value.trim()||'Outros',t:$('dDesc').value.trim(),a:a});
-    monEl.value=d.slice(0,7);
-    $('dAmt').value=''; $('dDesc').value=''; $('dAmt').focus();
+    var seg=$('dSeg').value.trim()||'Outros', desc=$('dDesc').value.trim();
+    var cur=editId&&daily.filter(function(i){return i.id===editId})[0];
+    if(cur){cur.d=d; cur.s=seg; cur.t=desc; cur.a=a; endEdit();}
+    else{
+      daily.push({id:String(Date.now())+Math.random().toString(36).slice(2,6),d:d,s:seg,t:desc,a:a});
+      $('dAmt').value=''; $('dDesc').value='';
+    }
+    monEl.value=d.slice(0,7); $('dAmt').focus();
     save(); refresh();
   };
+  $('dCancel').onclick=function(){endEdit();refresh();};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&editId){endEdit();refresh();}});
   $('dAmt').addEventListener('keydown',function(e){if(e.key==='Enter')$('dAdd').click()});
   document.addEventListener('input',function(e){
     if(e.target.closest('.dform')) return;
@@ -490,10 +556,17 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
 
   /* ---------- app instalável ---------- */
   var promptEv=null, standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();promptEv=e;$('install').hidden=false;});
-  window.addEventListener('appinstalled',function(){promptEv=null;$('install').hidden=true;});
-  $('install').onclick=function(){if(!promptEv) return; promptEv.prompt(); promptEv.userChoice.then(function(){promptEv=null;$('install').hidden=true;});};
-  if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone) $('ios').hidden=false;
+  if(standalone) $('install').hidden=true;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();promptEv=e;});
+  window.addEventListener('appinstalled',function(){promptEv=null;$('install').hidden=true;$('hint').hidden=true;});
+  $('install').onclick=function(){
+    var h=$('hint');
+    if(promptEv){promptEv.prompt();promptEv.userChoice.then(function(){promptEv=null;});h.hidden=true;return;}
+    h.textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)?
+      'No iPhone ou iPad: toque em Compartilhar e depois em Adicionar à Tela de Início.':
+      'Neste navegador: abra o menu e escolha Instalar app (ou Adicionar à tela inicial).';
+    h.hidden=!h.hidden;
+  };
   if('serviceWorker' in navigator&&location.protocol!=='file:') navigator.serviceWorker.register('sw.js').catch(function(){});
 
   /* ---------- início ---------- */
