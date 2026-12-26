@@ -38,6 +38,7 @@ main{max-width:860px;margin:0 auto;padding:calc(56px + env(safe-area-inset-top))
 h1{font-family:var(--display);font-weight:600;font-size:clamp(1.7rem,5.2vw,3rem);line-height:1.1;letter-spacing:-.03em;margin:0 0 14px;color:var(--pink);text-shadow:0 0 22px rgba(255,95,175,.55)}
 h2{font-family:var(--display);font-weight:600;font-size:clamp(1.2rem,3.4vw,1.7rem);letter-spacing:-.02em;margin:0 0 8px;color:var(--pink)}
 .lead{max-width:46ch;color:var(--muted);margin:0 0 44px}
+.topbar{display:flex;justify-content:flex-end;margin-bottom:18px}
 .tabs{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:36px}
 .tablist{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--panel);max-width:100%;overflow-x:auto}
 .tab{border:0;background:none;color:var(--muted);font:400 .92rem var(--body);padding:10px 18px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
@@ -162,57 +163,58 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
 </head>
 <body>
 <main>
-  <h1>Para onde vai o seu salário?</h1>
-  <p class="lead">Informe o salário, as despesas fixas e os gastos do dia a dia. A calculadora mostra quanto por cento cada coisa ocupa.</p>
+  <div class="topbar"><select id="lang" aria-label="Idioma" data-i18n-aria="langLabel"><option value="pt">Português (BR)</option><option value="es">Español</option><option value="en">English</option></select></div>
+  <h1 data-i18n="h1">Para onde vai o seu salário?</h1>
+  <p class="lead" data-i18n="lead">Informe o salário, as despesas fixas e os gastos do dia a dia. A calculadora mostra quanto por cento cada coisa ocupa.</p>
 
   <div class="tabs">
-    <div class="tablist" role="tablist" aria-label="Seções">
-      <button class="tab" role="tab" id="t-calc" aria-controls="p-calc" aria-selected="true" type="button">Calculadora</button>
-      <button class="tab" role="tab" id="t-dia" aria-controls="p-dia" aria-selected="false" tabindex="-1" type="button">Gastos do dia a dia</button>
-      <button class="tab" role="tab" id="t-dash" aria-controls="p-dash" aria-selected="false" tabindex="-1" type="button">Dashboard</button>
+    <div class="tablist" role="tablist" aria-label="Seções" data-i18n-aria="tabsLabel">
+      <button class="tab" role="tab" id="t-calc" aria-controls="p-calc" aria-selected="true" type="button" data-i18n="tabCalc">Calculadora</button>
+      <button class="tab" role="tab" id="t-dia" aria-controls="p-dia" aria-selected="false" tabindex="-1" type="button" data-i18n="tabDia">Gastos do dia a dia</button>
+      <button class="tab" role="tab" id="t-dash" aria-controls="p-dash" aria-selected="false" tabindex="-1" type="button" data-i18n="tabDash">Dashboard</button>
     </div>
-    <label class="mon">Mês <input id="mon" type="month"></label>
-    <button class="btn ghost ib" id="install" type="button" aria-label="Instalar app" title="Instalar app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg><span>Instalar</span></button>
+    <label class="mon"><span data-i18n="month">Mês</span> <input id="mon" type="month"></label>
+    <button class="btn ghost ib" id="install" type="button" data-i18n-label="install" aria-label="Instalar app" title="Instalar app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg><span data-i18n="installShort">Instalar</span></button>
   </div>
 
   <p class="empty" id="hint" hidden style="margin:-14px 0 28px;color:var(--pink)"></p>
 
   <div class="panel" id="p-calc" role="tabpanel" aria-labelledby="t-calc">
   <div class="salary">
-    <label for="salary">Salário</label>
-    <select id="cur" aria-label="Moeda">
+    <label for="salary" data-i18n="salary">Salário</label>
+    <select id="cur" aria-label="Moeda" data-i18n-aria="currency">
       <option value="BRL">R$</option><option value="EUR">€</option><option value="USD">US$</option>
     </select>
-    <input id="salary" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off">
+    <input id="salary" type="text" inputmode="decimal" data-i18n-ph="zero" placeholder="0,00" autocomplete="off">
   </div>
 
   <div class="bar-wrap">
-    <div class="bar" id="bar" role="img" aria-label="Divisão do salário entre as despesas"></div>
+    <div class="bar" id="bar" role="img" aria-label="Divisão do salário entre as despesas" data-i18n-aria="barLabel"></div>
     <div class="summary">
-      <span>Gasto<b id="spentPct">0%</b></span>
-      <span>Total<b id="spentVal">0,00</b></span>
-      <span id="left">Sobra<b id="leftVal">0,00</b></span>
+      <span><span data-i18n="spent">Gasto</span><b id="spentPct">0%</b></span>
+      <span><span data-i18n="totalL">Total</span><b id="spentVal">0,00</b></span>
+      <span id="left"><span data-i18n="left">Sobra</span><b id="leftVal">0,00</b></span>
     </div>
     <p id="alert" aria-live="polite"></p>
   </div>
 
-  <h2>Despesas fixas</h2>
+  <h2 data-i18n="fixedH">Despesas fixas</h2>
   <div class="rows" id="rows"></div>
-  <button class="btn add" id="add" type="button">Adicionar despesa</button>
-  <p class="empty" style="margin-top:18px">A barra e o total incluem os gastos do dia a dia do mês escolhido.</p>
+  <button class="btn add" id="add" type="button" data-i18n="addExpense">Adicionar despesa</button>
+  <p class="empty" data-i18n="calcNote" style="margin-top:18px">A barra e o total incluem os gastos do dia a dia do mês escolhido.</p>
   </div>
 
   <div class="panel" id="p-dia" role="tabpanel" aria-labelledby="t-dia" hidden>
-    <h2>Gastos do dia a dia</h2>
-    <p class="empty">Registre cada gasto com data e segmento. O mês mostrado é o escolhido no alto da página.</p>
+    <h2 data-i18n="dayH">Gastos do dia a dia</h2>
+    <p class="empty" data-i18n="dayIntro">Registre cada gasto com data e segmento. O mês mostrado é o escolhido no alto da página.</p>
 
-    <p class="empty" id="editNote" hidden style="margin-top:22px;color:var(--pink)">Editando um gasto. Altere os campos e toque em Salvar alteração.</p>
+    <p class="empty" id="editNote" data-i18n="editNote" hidden style="margin-top:22px;color:var(--pink)">Editando um gasto. Altere os campos e toque em Salvar alteração.</p>
     <div class="dform" id="dform">
-      <label>Data<input id="dDate" type="date"></label>
-      <label>Segmento<input id="dSeg" class="f" list="segs" placeholder="Ex.: Alimentação" autocomplete="off"></label>
-      <label class="wide">Descrição<input id="dDesc" class="f" placeholder="Ex.: Supermercado" autocomplete="off"></label>
-      <label>Valor<input id="dAmt" class="f amt" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
-      <div class="acts"><button class="btn" id="dAdd" type="button">Registrar</button><button class="btn ghost" id="dCancel" type="button" hidden>Cancelar</button></div>
+      <label><span data-i18n="fDate">Data</span><input id="dDate" type="date"></label>
+      <label><span data-i18n="fSeg">Segmento</span><input id="dSeg" class="f" list="segs" data-i18n-ph="segPh" placeholder="Ex.: Alimentação" autocomplete="off"></label>
+      <label class="wide"><span data-i18n="fDesc">Descrição</span><input id="dDesc" class="f" data-i18n-ph="descPh" placeholder="Ex.: Supermercado" autocomplete="off"></label>
+      <label><span data-i18n="fAmt">Valor</span><input id="dAmt" class="f amt" inputmode="decimal" data-i18n-ph="zero" placeholder="0,00" autocomplete="off"></label>
+      <div class="acts"><button class="btn" id="dAdd" type="button" data-i18n="register">Registrar</button><button class="btn ghost" id="dCancel" type="button" data-i18n="cancel" hidden>Cancelar</button></div>
     </div>
     <datalist id="segs"><option>Alimentação</option><option>Transporte</option><option>Lazer</option><option>Saúde</option><option>Casa</option><option>Compras</option><option>Outros</option></datalist>
 
@@ -220,9 +222,9 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     <div class="entries" id="entries"></div>
 
     <div class="tools">
-      <button class="btn ghost" id="exp" type="button">Exportar backup</button>
-      <button class="btn ghost" id="imp" type="button">Importar backup</button>
-      <button class="btn ghost" id="wipe" type="button">Apagar tudo</button>
+      <button class="btn ghost" id="exp" type="button" data-i18n="exp">Exportar backup</button>
+      <button class="btn ghost" id="imp" type="button" data-i18n="imp">Importar backup</button>
+      <button class="btn ghost" id="wipe" type="button" data-i18n="wipe">Apagar tudo</button>
       <input id="file" type="file" accept="application/json" hidden>
     </div>
   </div>
@@ -231,24 +233,136 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     <div class="dash" id="dash"></div>
   </div>
 
-  <footer>Nenhum servidor recebe seus dados. Eles ficam salvos só neste navegador, neste aparelho. Para guardar uma cópia ou levar para outro aparelho, use Exportar e Importar backup.</footer>
+  <footer data-i18n="footer">Nenhum servidor recebe seus dados. Eles ficam salvos só neste navegador, neste aparelho. Para guardar uma cópia ou levar para outro aparelho, use Exportar e Importar backup.</footer>
 </main>
 
 <script>
 (function(){
   var COLORS=['#ff8fc9','#ff3d9a','#ffc2e6','#d92d86','#ff6eb4','#c8a2ff','#8f6bff','#ffe3f1','#a3216a','#e9b8ff'];
   var KEY='salario-despesas-v1';
+
+  /* ---------- idiomas ---------- */
+  var I={
+  pt:{
+    title:"Salário e despesas", metaDesc:"Veja quanto do salário vai para cada despesa e registre seus gastos diários.",
+    h1:"Para onde vai o seu salário?", lead:"Informe o salário, as despesas fixas e os gastos do dia a dia. A calculadora mostra quanto por cento cada coisa ocupa.",
+    langLabel:"Idioma", tabsLabel:"Seções", tabCalc:"Calculadora", tabDia:"Gastos do dia a dia", tabDash:"Dashboard", month:"Mês",
+    install:"Instalar app", installShort:"Instalar", salary:"Salário", currency:"Moeda", zero:"0,00", barLabel:"Divisão do salário entre as despesas",
+    spent:"Gasto", totalL:"Total", left:"Sobra", fixedH:"Despesas fixas", addExpense:"Adicionar despesa",
+    calcNote:"A barra e o total incluem os gastos do dia a dia do mês escolhido.",
+    dayH:"Gastos do dia a dia", dayIntro:"Registre cada gasto com data e segmento. O mês mostrado é o escolhido no alto da página.",
+    editNote:"Editando um gasto. Altere os campos e toque em Salvar alteração.",
+    fDate:"Data", fSeg:"Segmento", fDesc:"Descrição", fAmt:"Valor", segPh:"Ex.: Alimentação", descPh:"Ex.: Supermercado",
+    register:"Registrar", saveEdit:"Salvar alteração", cancel:"Cancelar", exp:"Exportar backup", imp:"Importar backup", wipe:"Apagar tudo",
+    footer:"Nenhum servidor recebe seus dados. Eles ficam salvos só neste navegador, neste aparelho. Para guardar uma cópia ou levar para outro aparelho, use Exportar e Importar backup.",
+    segList:["Alimentação","Transporte","Lazer","Saúde","Casa","Compras","Outros"], defRows:["Aluguel","Alimentação","Transporte"],
+    expName:"Nome da despesa", expAmt:"Valor da despesa", rmExpense:"Remover despesa", expDefault:"Despesa",
+    noEntries:"Nenhum gasto registrado neste mês.", edit:"Editar", editAria:"Editar gasto", remove:"Remover", rmAria:"Remover gasto",
+    over:"As despesas passam do salário em {0}.", needSalary:"Informe o salário para ver os percentuais.",
+    backupBad:"Arquivo de backup inválido.", wipeAsk:"Apagar salário, despesas e gastos salvos neste navegador?",
+    iosHint:"No iPhone ou iPad: toque em Compartilhar e depois em Adicionar à Tela de Início.", otherHint:"Neste navegador: abra o menu e escolha Instalar app (ou Adicionar à tela inicial).",
+    ringAria:"Percentual do salário comprometido", ringTxt:"do salário comprometido", paceH:"Ritmo do mês", paceNoSal:"Informe o salário na aba Calculadora.",
+    busted:"Estourou", bustedSub:"Só as despesas fixas já superam o salário.", projLeft:"é a sobra projetada para o fim do mês, mantendo o ritmo atual.",
+    dayN:"dia {0}", runsOut:"é quando o salário acaba se você mantiver a média de {0} por dia.", freeMonth:"ficam livres neste mês.", shortMonth:"faltam neste mês.",
+    stTotal:"total do mês (fixas + dia a dia)", stFixed:"despesas fixas", stDaily1:"dia a dia · {0} gasto", stDailyN:"dia a dia · {0} gastos",
+    stAvg:"média por dia", stBest:"maior gasto", stDay:"dia mais caro", rankH:"Para onde o dinheiro foi", nothing:"Nada para mostrar ainda.",
+    dayChartH:"Total gasto por dia", dayChartHint:"Toque em uma barra para ver o valor do dia.", noSpend:"sem gastos",
+    heatH:"Mapa de calor do mês", wkH:"Em que dia da semana você gasta", insH:"Leituras do mês",
+    cal:["S","T","Q","Q","S","S","D"], wd:["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"], wdx:["às segundas","às terças","às quartas","às quintas","às sextas","aos sábados","aos domingos"],
+    ins0:"Registre gastos na aba “{0}” para ver as leituras.", ins1:"Seu segmento líder no dia a dia é {0}, com {1} dos gastos registrados.",
+    ins2:"Você gasta mais {0}: {1} no mês.", ins3:"Cortar 10% de {0} liberaria {1} por mês, ou {2} em um ano.", ins4:"As despesas fixas ocupam {0} do salário; o dia a dia, {1}."
+  },
+  es:{
+    title:"Salario y gastos", metaDesc:"Mira qué parte del salario se va en cada gasto y registra tus gastos diarios.",
+    h1:"¿A dónde va tu salario?", lead:"Indica tu salario, los gastos fijos y los gastos del día a día. La calculadora muestra qué porcentaje ocupa cada cosa.",
+    langLabel:"Idioma", tabsLabel:"Secciones", tabCalc:"Calculadora", tabDia:"Gastos del día a día", tabDash:"Panel", month:"Mes",
+    install:"Instalar app", installShort:"Instalar", salary:"Salario", currency:"Moneda", zero:"0,00", barLabel:"Reparto del salario entre los gastos",
+    spent:"Gastado", totalL:"Total", left:"Sobra", fixedH:"Gastos fijos", addExpense:"Añadir gasto",
+    calcNote:"La barra y el total incluyen los gastos del día a día del mes elegido.",
+    dayH:"Gastos del día a día", dayIntro:"Registra cada gasto con fecha y categoría. El mes mostrado es el que eliges arriba en la página.",
+    editNote:"Editando un gasto. Cambia los campos y pulsa Guardar cambios.",
+    fDate:"Fecha", fSeg:"Categoría", fDesc:"Descripción", fAmt:"Importe", segPh:"Ej.: Alimentación", descPh:"Ej.: Supermercado",
+    register:"Registrar", saveEdit:"Guardar cambios", cancel:"Cancelar", exp:"Exportar copia", imp:"Importar copia", wipe:"Borrar todo",
+    footer:"Ningún servidor recibe tus datos. Se guardan solo en este navegador, en este dispositivo. Para guardar una copia o llevarla a otro dispositivo, usa Exportar e Importar copia.",
+    segList:["Alimentación","Transporte","Ocio","Salud","Hogar","Compras","Otros"], defRows:["Alquiler","Alimentación","Transporte"],
+    expName:"Nombre del gasto", expAmt:"Importe del gasto", rmExpense:"Quitar gasto", expDefault:"Gasto",
+    noEntries:"Ningún gasto registrado este mes.", edit:"Editar", editAria:"Editar gasto", remove:"Quitar", rmAria:"Quitar gasto",
+    over:"Los gastos superan el salario en {0}.", needSalary:"Indica el salario para ver los porcentajes.",
+    backupBad:"Archivo de copia no válido.", wipeAsk:"¿Borrar el salario, los gastos y los movimientos guardados en este navegador?",
+    iosHint:"En iPhone o iPad: toca Compartir y luego Añadir a pantalla de inicio.", otherHint:"En este navegador: abre el menú y elige Instalar app (o Añadir a pantalla de inicio).",
+    ringAria:"Porcentaje del salario comprometido", ringTxt:"del salario comprometido", paceH:"Ritmo del mes", paceNoSal:"Indica el salario en la pestaña Calculadora.",
+    busted:"Excedido", bustedSub:"Solo los gastos fijos ya superan el salario.", projLeft:"es el sobrante previsto a fin de mes, si mantienes el ritmo actual.",
+    dayN:"día {0}", runsOut:"es cuando se acaba el salario si mantienes un promedio de {0} al día.", freeMonth:"quedan libres este mes.", shortMonth:"faltan este mes.",
+    stTotal:"total del mes (fijos + día a día)", stFixed:"gastos fijos", stDaily1:"día a día · {0} gasto", stDailyN:"día a día · {0} gastos",
+    stAvg:"promedio por día", stBest:"mayor gasto", stDay:"día más caro", rankH:"A dónde fue el dinero", nothing:"Nada que mostrar todavía.",
+    dayChartH:"Total gastado por día", dayChartHint:"Toca una barra para ver el importe del día.", noSpend:"sin gastos",
+    heatH:"Mapa de calor del mes", wkH:"Qué día de la semana gastas", insH:"Lecturas del mes",
+    cal:["L","M","X","J","V","S","D"], wd:["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"], wdx:["los lunes","los martes","los miércoles","los jueves","los viernes","los sábados","los domingos"],
+    ins0:"Registra gastos en la pestaña «{0}» para ver las lecturas.", ins1:"Tu categoría líder en el día a día es {0}, con el {1} de los gastos registrados.",
+    ins2:"Gastas más {0}: {1} en el mes.", ins3:"Recortar un 10 % de {0} liberaría {1} al mes, o {2} en un año.", ins4:"Los gastos fijos ocupan el {0} del salario; el día a día, el {1}."
+  },
+  en:{
+    title:"Salary and expenses", metaDesc:"See how much of your salary goes to each expense and log your daily spending.",
+    h1:"Where does your salary go?", lead:"Enter your salary, fixed expenses and day-to-day spending. The calculator shows what percentage each one takes up.",
+    langLabel:"Language", tabsLabel:"Sections", tabCalc:"Calculator", tabDia:"Daily spending", tabDash:"Dashboard", month:"Month",
+    install:"Install app", installShort:"Install", salary:"Salary", currency:"Currency", zero:"0.00", barLabel:"How the salary is split across expenses",
+    spent:"Spent", totalL:"Total", left:"Left", fixedH:"Fixed expenses", addExpense:"Add expense",
+    calcNote:"The bar and total include the daily spending of the selected month.",
+    dayH:"Daily spending", dayIntro:"Log each expense with a date and a category. The month shown is the one picked at the top of the page.",
+    editNote:"Editing an expense. Change the fields and tap Save changes.",
+    fDate:"Date", fSeg:"Category", fDesc:"Description", fAmt:"Amount", segPh:"E.g. Food", descPh:"E.g. Groceries",
+    register:"Add", saveEdit:"Save changes", cancel:"Cancel", exp:"Export backup", imp:"Import backup", wipe:"Delete everything",
+    footer:"No server receives your data. It is saved only in this browser, on this device. To keep a copy or move it to another device, use Export and Import backup.",
+    segList:["Food","Transport","Leisure","Health","Home","Shopping","Other"], defRows:["Rent","Food","Transport"],
+    expName:"Expense name", expAmt:"Expense amount", rmExpense:"Remove expense", expDefault:"Expense",
+    noEntries:"No expenses logged this month.", edit:"Edit", editAria:"Edit expense", remove:"Remove", rmAria:"Remove expense",
+    over:"Expenses exceed your salary by {0}.", needSalary:"Enter your salary to see the percentages.",
+    backupBad:"Invalid backup file.", wipeAsk:"Delete the salary, expenses and spending saved in this browser?",
+    iosHint:"On iPhone or iPad: tap Share, then Add to Home Screen.", otherHint:"In this browser: open the menu and choose Install app (or Add to Home screen).",
+    ringAria:"Share of salary committed", ringTxt:"of salary committed", paceH:"Pace this month", paceNoSal:"Enter your salary in the Calculator tab.",
+    busted:"Over budget", bustedSub:"Fixed expenses alone already exceed your salary.", projLeft:"is the projected surplus at month end if you keep the current pace.",
+    dayN:"day {0}", runsOut:"is when your salary runs out if you keep averaging {0} a day.", freeMonth:"left free this month.", shortMonth:"short this month.",
+    stTotal:"month total (fixed + daily)", stFixed:"fixed expenses", stDaily1:"daily · {0} expense", stDailyN:"daily · {0} expenses",
+    stAvg:"daily average", stBest:"biggest expense", stDay:"priciest day", rankH:"Where the money went", nothing:"Nothing to show yet.",
+    dayChartH:"Total spent per day", dayChartHint:"Tap a bar to see that day’s amount.", noSpend:"no spending",
+    heatH:"Month heat map", wkH:"Which weekday you spend on", insH:"Month insights",
+    cal:["M","T","W","T","F","S","S"], wd:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], wdx:["on Mondays","on Tuesdays","on Wednesdays","on Thursdays","on Fridays","on Saturdays","on Sundays"],
+    ins0:"Log expenses in the “{0}” tab to see insights.", ins1:"Your top daily category is {0}, with {1} of logged spending.",
+    ins2:"You spend the most {0}: {1} this month.", ins3:"Cutting 10% of {0} would free up {1} a month, or {2} a year.", ins4:"Fixed expenses take {0} of your salary; daily spending, {1}."
+  }};
+  var LOC={pt:'pt-BR',es:'es-ES',en:'en-US'}, DEFCUR={pt:'BRL',es:'EUR',en:'USD'}, LKEY=KEY+'-lang';
+  var LANG=(function(){
+    var v=null; try{v=localStorage.getItem(LKEY)}catch(e){}
+    if(v&&I[v]) return v;
+    var n=(navigator.language||'pt').toLowerCase();
+    return n.indexOf('es')===0?'es':n.indexOf('en')===0?'en':'pt';
+  })();
+  function t(k){
+    var v=I[LANG][k]; if(v==null) v=I.pt[k];
+    if(typeof v==='string') for(var i=1;i<arguments.length;i++) (function(n,a){v=v.replace('{'+n+'}',function(){return a})})(i-1,arguments[i]);
+    return v;
+  }
+  function cap(x){return x.charAt(0).toUpperCase()+x.slice(1)}
+  function dm(d,m){d=String(d).padStart(2,'0'); m=String(m).padStart(2,'0'); return LANG==='en'?m+'/'+d:d+'/'+m}
+  function dmIso(x){return dm(x.slice(8),x.slice(5,7))}
   var $=function(id){return document.getElementById(id)};
   var rowsEl=$('rows'), barEl=$('bar'), salaryEl=$('salary'), curEl=$('cur'), monEl=$('mon');
   var daily=[], count=0, editId=null;
 
   function parse(v){
     v=String(v||'').replace(/[^\d.,]/g,'');
-    if(v.indexOf(',')>-1) v=v.replace(/\./g,'').replace(',','.');
+    var lc=v.lastIndexOf(','), ld=v.lastIndexOf('.'), dec=null;
+    if(lc>-1&&ld>-1) dec=lc>ld?',':'.';
+    else if(lc>-1||ld>-1){
+      var ch=lc>-1?',':'.', cnt=v.split(ch).length-1, tail=v.length-v.lastIndexOf(ch)-1;
+      if(cnt===1&&!(tail===3&&ch===(LANG==='en'?',':'.'))) dec=ch;
+    }
+    if(dec===null) v=v.replace(/[.,]/g,'');
+    else v=v.replace(dec===','?/\./g:/,/g,'').replace(dec,'.');
     var n=parseFloat(v); return isFinite(n)&&n>0?n:0;
   }
-  function money(n){return new Intl.NumberFormat('pt-BR',{style:'currency',currency:curEl.value}).format(n)}
-  function pct(n){return new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1}).format(n)+'%'}
+  function money(n){return new Intl.NumberFormat(LOC[LANG],{style:'currency',currency:curEl.value}).format(n)}
+  function pct(n){return new Intl.NumberFormat(LOC[LANG],{maximumFractionDigits:1}).format(n)+'%'}
   function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 
   /* ---------- persistência (somente neste navegador) ---------- */
@@ -263,13 +377,13 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
   }
   function apply(st){
     st=st||{}; if(editId) endEdit();
-    salaryEl.value=st.salary||''; curEl.value=st.cur||'BRL';
+    salaryEl.value=st.salary||''; curEl.value=st.cur||DEFCUR[LANG];
     rowsEl.innerHTML=''; count=0;
-    var fixed=Array.isArray(st.fixed)&&st.fixed.length?st.fixed:[{n:'Aluguel'},{n:'Alimentação'},{n:'Transporte'}];
+    var fixed=Array.isArray(st.fixed)&&st.fixed.length?st.fixed:t('defRows').map(function(n){return {n:n}});
     fixed.forEach(function(f){addRow(f.n,f.a)});
     daily=(Array.isArray(st.daily)?st.daily:[]).filter(function(e){
       return e&&/^\d{4}-\d{2}-\d{2}$/.test(e.d)&&typeof e.a==='number'&&e.a>0;
-    }).map(function(e){return {id:e.id||String(Math.random()).slice(2),d:e.d,s:String(e.s||'Outros'),t:String(e.t||''),a:e.a}});
+    }).map(function(e){return {id:e.id||String(Math.random()).slice(2),d:e.d,s:String(e.s||t('segList')[6]),t:String(e.t||''),a:e.a}});
   }
 
   /* ---------- despesas fixas ---------- */
@@ -277,17 +391,46 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     var color=COLORS[count++%COLORS.length];
     var row=document.createElement('div'); row.className='row';
     row.innerHTML='<span class="dot"></span>'+
-      '<input class="f nm" type="text" placeholder="Nome da despesa" aria-label="Nome da despesa">'+
-      '<input class="f amt" type="text" inputmode="decimal" placeholder="0,00" aria-label="Valor da despesa" autocomplete="off">'+
+      '<input class="f nm" type="text">'+
+      '<input class="f amt" type="text" inputmode="decimal" autocomplete="off">'+
       '<span class="pct">0%</span>'+
-      '<button class="rm" type="button" aria-label="Remover despesa">×</button>';
+      '<button class="rm" type="button">×</button>';
     row.querySelector('.dot').style.background=color;
     row.querySelector('.nm').value=name||'';
     row.querySelector('.amt').value=amt||'';
-    row._color=color;
+    row._color=color; labelRow(row);
     row.querySelector('.rm').onclick=function(){row.remove();refresh();};
     rowsEl.appendChild(row);
     return row;
+  }
+
+  function labelRow(r){
+    var n=r.querySelector('.nm'), a=r.querySelector('.amt'), x=r.querySelector('.rm');
+    n.placeholder=t('expName'); n.setAttribute('aria-label',t('expName'));
+    a.placeholder=t('zero'); a.setAttribute('aria-label',t('expAmt'));
+    x.setAttribute('aria-label',t('rmExpense')); x.title=t('remove');
+  }
+  function swapDefaults(){
+    [].slice.call(rowsEl.children).forEach(function(r,i){
+      var nm=r.querySelector('.nm');
+      ['pt','es','en'].forEach(function(L){if(I[L].defRows[i]===nm.value) nm.value=I[LANG].defRows[i];});
+    });
+  }
+  function applyI18n(){
+    document.documentElement.lang=LOC[LANG].slice(0,2)==='pt'?'pt-BR':LANG;
+    document.title=t('title'); document.querySelector('meta[name=description]').content=t('metaDesc');
+    [].forEach.call(document.querySelectorAll('[data-i18n]'),function(e){e.textContent=t(e.getAttribute('data-i18n'))});
+    [].forEach.call(document.querySelectorAll('[data-i18n-ph]'),function(e){e.placeholder=t(e.getAttribute('data-i18n-ph'))});
+    [].forEach.call(document.querySelectorAll('[data-i18n-aria]'),function(e){e.setAttribute('aria-label',t(e.getAttribute('data-i18n-aria')))});
+    [].forEach.call(document.querySelectorAll('[data-i18n-label]'),function(e){var x=t(e.getAttribute('data-i18n-label'));e.setAttribute('aria-label',x);e.title=x});
+    var dl=$('segs'); dl.innerHTML=''; t('segList').forEach(function(n){var o=document.createElement('option'); o.value=n; dl.appendChild(o)});
+    [].slice.call(rowsEl.children).forEach(labelRow);
+    if(editId) $('dAdd').textContent=t('saveEdit');
+    $('hint').hidden=true; $('lang').value=LANG;
+  }
+  function setLang(l){
+    LANG=l; try{localStorage.setItem(LKEY,l)}catch(e){}
+    swapDefaults(); applyI18n(); save(); refresh();
   }
 
   /* ---------- gastos diários ---------- */
@@ -306,28 +449,28 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     Object.keys(totals).forEach(function(s){
       var c=document.createElement('span'); c.className='chip';
       var d=document.createElement('span'); d.className='dot'; d.style.background=segColor(s);
-      var t=document.createElement('span'); t.textContent=s+' · '+money(totals[s]);
+      var tx=document.createElement('span'); tx.textContent=s+' · '+money(totals[s]);
       var b=document.createElement('b'); b.textContent=salary?pct(totals[s]/salary*100):'—';
-      c.appendChild(d); c.appendChild(t); c.appendChild(b); chips.appendChild(c);
+      c.appendChild(d); c.appendChild(tx); c.appendChild(b); chips.appendChild(c);
     });
 
     var box=$('entries'); box.innerHTML='';
     if(!list.length){
-      var p=document.createElement('p'); p.className='empty'; p.textContent='Nenhum gasto registrado neste mês.'; box.appendChild(p);
+      var p=document.createElement('p'); p.className='empty'; p.textContent=t('noEntries'); box.appendChild(p);
     }
     list.forEach(function(e){
       var el=document.createElement('div'); el.className='entry'+(e.id===editId?' editing':'');
       var dot=document.createElement('span'); dot.className='dot'; dot.style.background=segColor(e.s);
-      var d=document.createElement('span'); d.className='d'; d.textContent=e.d.slice(8)+'/'+e.d.slice(5,7);
-      var t=document.createElement('span'); t.className='t'; t.textContent=e.t||e.s;
+      var d=document.createElement('span'); d.className='d'; d.textContent=dmIso(e.d);
+      var tt=document.createElement('span'); tt.className='t'; tt.textContent=e.t||e.s;
       var m=document.createElement('span'); m.className='m s'; m.textContent=e.s;
       var v=document.createElement('span'); v.className='v'; v.textContent=money(e.a);
-      var ed=document.createElement('button'); ed.className='rm ed'; ed.type='button'; ed.title='Editar'; ed.setAttribute('aria-label','Editar gasto');
+      var ed=document.createElement('button'); ed.className='rm ed'; ed.type='button'; ed.title=t('edit'); ed.setAttribute('aria-label',t('editAria'));
       ed.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
       ed.onclick=function(){startEdit(e)};
-      var x=document.createElement('button'); x.className='rm'; x.type='button'; x.textContent='×'; x.title='Remover'; x.setAttribute('aria-label','Remover gasto');
+      var x=document.createElement('button'); x.className='rm'; x.type='button'; x.textContent='×'; x.title=t('remove'); x.setAttribute('aria-label',t('rmAria'));
       x.onclick=function(){if(e.id===editId) endEdit(); daily=daily.filter(function(i){return i.id!==e.id});save();refresh();};
-      [dot,d,t,m,v,ed,x].forEach(function(n){el.appendChild(n)});
+      [dot,d,tt,m,v,ed,x].forEach(function(n){el.appendChild(n)});
       box.appendChild(el);
     });
     return totals;
@@ -337,14 +480,14 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
   function startEdit(e){
     editId=e.id;
     $('dDate').value=e.d; $('dSeg').value=e.s; $('dDesc').value=e.t;
-    $('dAmt').value=new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,useGrouping:false}).format(e.a);
-    $('dAdd').textContent='Salvar alteração'; $('dCancel').hidden=false; $('editNote').hidden=false;
+    $('dAmt').value=new Intl.NumberFormat(LOC[LANG],{minimumFractionDigits:2,useGrouping:false}).format(e.a);
+    $('dAdd').textContent=t('saveEdit'); $('dCancel').hidden=false; $('editNote').hidden=false;
     refresh();
     $('dform').scrollIntoView({block:'center'}); $('dAmt').focus();
   }
   function endEdit(){
     editId=null; $('dDesc').value=''; $('dAmt').value='';
-    $('dAdd').textContent='Registrar'; $('dCancel').hidden=true; $('editNote').hidden=true;
+    $('dAdd').textContent=t('register'); $('dCancel').hidden=true; $('editNote').hidden=true;
   }
 
   /* ---------- cálculo geral ---------- */
@@ -354,7 +497,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     rows.forEach(function(r){
       var v=parse(r.querySelector('.amt').value); total+=v;
       r.querySelector('.pct').textContent=salary?pct(v/salary*100):'—';
-      items.push({v:v,color:r._color,name:r.querySelector('.nm').value||'Despesa'});
+      items.push({v:v,color:r._color,name:r.querySelector('.nm').value||t('expDefault')});
     });
     var fixedTotal=total;
     Object.keys(totals).forEach(function(s){
@@ -373,14 +516,11 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     $('spentPct').textContent=salary?pct(total/salary*100):'0%';
     $('leftVal').textContent=money(Math.max(salary-total,0));
     $('left').className=over?'over':'';
-    $('alert').textContent=over?'As despesas passam do salário em '+money(total-salary)+'.':
-      (!salary&&total>0?'Informe o salário para ver os percentuais.':'');
+    $('alert').textContent=over?t('over',money(total-salary)):(!salary&&total>0?t('needSalary'):'');
     renderDash(totals,salary,fixedTotal,total);
   }
 
   /* ---------- dashboard ---------- */
-  var WD=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
-  var WDX=['às segundas','às terças','às quartas','às quintas','às sextas','aos sábados','aos domingos'];
   function el(tag,cls,txt){var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e}
   function stat(val,label){var c=el('div','card stat'); c.appendChild(el('b',null,val)); c.appendChild(el('span',null,label)); return c}
 
@@ -396,17 +536,17 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     /* anel + ritmo */
     var ratio=salary?total/salary:0, circ=2*Math.PI*70, dash=Math.min(ratio,1)*circ;
     var top=el('div','top'), ring=el('div','card ring');
-    ring.innerHTML='<svg viewBox="0 0 180 180" role="img" aria-label="Percentual do salário comprometido"><circle cx="90" cy="90" r="70" fill="none" stroke="#1b141e" stroke-width="16"/><circle cx="90" cy="90" r="70" fill="none" stroke="'+(ratio>1?'#ffb0c8':'#ff3d9a')+'" stroke-width="16" stroke-linecap="round" stroke-dasharray="'+dash+' '+circ+'" transform="rotate(-90 90 90)" style="filter:drop-shadow(0 0 8px #ff3d9a)"/></svg>';
-    var rc=el('div','ringc'); rc.appendChild(el('b',null,salary?pct(ratio*100):'—')); rc.appendChild(el('span',null,'do salário comprometido')); ring.appendChild(rc);
-    var run=el('div','card run'); run.appendChild(el('h3',null,'Ritmo do mês'));
+    ring.innerHTML='<svg viewBox="0 0 180 180" role="img" aria-label="'+t('ringAria')+'"><circle cx="90" cy="90" r="70" fill="none" stroke="#1b141e" stroke-width="16"/><circle cx="90" cy="90" r="70" fill="none" stroke="'+(ratio>1?'#ffb0c8':'#ff3d9a')+'" stroke-width="16" stroke-linecap="round" stroke-dasharray="'+dash+' '+circ+'" transform="rotate(-90 90 90)" style="filter:drop-shadow(0 0 8px #ff3d9a)"/></svg>';
+    var rc=el('div','ringc'); rc.appendChild(el('b',null,salary?pct(ratio*100):'—')); rc.appendChild(el('span',null,t('ringTxt'))); ring.appendChild(rc);
+    var run=el('div','card run'); run.appendChild(el('h3',null,t('paceH')));
     var big,sub;
-    if(!salary){big='—';sub='Informe o salário na aba Calculadora.';}
+    if(!salary){big='—';sub=t('paceNoSal');}
     else if(cur&&dTotal>0){
       var room=salary-fixedTotal, days=room/avg;
-      if(room<=0){big='Estourou';sub='Só as despesas fixas já superam o salário.';}
-      else if(days>=dim){big=money(salary-fixedTotal-projDaily);sub='é a sobra projetada para o fim do mês, mantendo o ritmo atual.';}
-      else{big='dia '+Math.max(1,Math.floor(days));sub='é quando o salário acaba se você mantiver a média de '+money(avg)+' por dia.';}
-    }else{var bal=salary-total; big=money(Math.abs(bal)); sub=bal>=0?'ficam livres neste mês.':'faltam neste mês.';}
+      if(room<=0){big=t('busted');sub=t('bustedSub');}
+      else if(days>=dim){big=money(salary-fixedTotal-projDaily);sub=t('projLeft');}
+      else{big=t('dayN',Math.max(1,Math.floor(days)));sub=t('runsOut',money(avg));}
+    }else{var bal=salary-total; big=money(Math.abs(bal)); sub=bal>=0?t('freeMonth'):t('shortMonth');}
     run.appendChild(el('div','big',big)); run.appendChild(el('p',null,sub));
     top.appendChild(ring); top.appendChild(run); box.appendChild(top);
 
@@ -414,21 +554,21 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     var byDay={}, best=null;
     list.forEach(function(e){byDay[e.d]=(byDay[e.d]||0)+e.a; if(!best||e.a>best.a) best=e});
     var dk=Object.keys(byDay).sort(function(a,b){return byDay[b]-byDay[a]})[0];
-    var st=el('div','stats'), tc=stat(money(total),'total do mês (fixas + dia a dia)');
+    var st=el('div','stats'), tc=stat(money(total),t('stTotal'));
     tc.className+=' total'; st.appendChild(tc);
-    st.appendChild(stat(money(fixedTotal),'despesas fixas'));
-    st.appendChild(stat(money(dTotal),'dia a dia · '+list.length+(list.length===1?' gasto':' gastos')));
-    st.appendChild(stat(list.length?money(avg):'—','média por dia'));
-    st.appendChild(stat(best?money(best.a):'—',best?'maior gasto: '+(best.t||best.s):'maior gasto'));
-    st.appendChild(stat(dk?dk.slice(8)+'/'+dk.slice(5,7):'—',dk?'dia mais caro: '+money(byDay[dk]):'dia mais caro'));
+    st.appendChild(stat(money(fixedTotal),t('stFixed')));
+    st.appendChild(stat(money(dTotal),t(list.length===1?'stDaily1':'stDailyN',list.length)));
+    st.appendChild(stat(list.length?money(avg):'—',t('stAvg')));
+    st.appendChild(stat(best?money(best.a):'—',best?t('stBest')+': '+(best.t||best.s):t('stBest')));
+    st.appendChild(stat(dk?dmIso(dk):'—',dk?t('stDay')+': '+money(byDay[dk]):t('stDay')));
     box.appendChild(st);
 
     /* ranking */
-    var rank=[{n:'Despesas fixas',v:fixedTotal,c:COLORS[0]}];
+    var rank=[{n:cap(t('stFixed')),v:fixedTotal,c:COLORS[0]}];
     Object.keys(totals).forEach(function(k){rank.push({n:k,v:totals[k],c:segColor(k)})});
     rank=rank.filter(function(r){return r.v>0}).sort(function(a,b){return b.v-a.v});
-    var rk=el('div','card'); rk.appendChild(el('h3',null,'Para onde o dinheiro foi'));
-    if(!rank.length) rk.appendChild(el('p','empty','Nada para mostrar ainda.'));
+    var rk=el('div','card'); rk.appendChild(el('h3',null,t('rankH')));
+    if(!rank.length) rk.appendChild(el('p','empty',t('nothing')));
     rank.forEach(function(r){
       var row=el('div','rk'), tr=el('div','track'), bar=el('i');
       bar.style.width=(r.v/rank[0].v*100)+'%'; bar.style.background=r.c; tr.appendChild(bar);
@@ -439,16 +579,16 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
 
     /* total gasto por dia */
     var dc=el('div','card'), dbars=el('div','dbars'), dbm=0, todayKey=iso(now);
-    var read=el('p','dread','Toque em uma barra para ver o valor do dia.');
-    dc.appendChild(el('h3',null,'Total gasto por dia'));
+    var read=el('p','dread',t('dayChartHint'));
+    dc.appendChild(el('h3',null,t('dayChartH')));
     Object.keys(byDay).forEach(function(k){dbm=Math.max(dbm,byDay[k])});
     for(var dd=1;dd<=dim;dd++){(function(dd){
       var key=monEl.value+'-'+String(dd).padStart(2,'0'), v=byDay[key]||0;
       var col=el('div',v&&v===dbm?'mx':(key===todayKey?'td':null)), bw=el('div','bw'), bi=el('i');
       bi.style.height=Math.max(2,dbm?v/dbm*140:0)+'px'; bw.appendChild(bi);
       col.appendChild(bw); col.appendChild(el('span',null,(dd===1||dd%5===0)?String(dd):''));
-      col.tabIndex=0; col.title=dd+'/'+m+': '+(v?money(v):'sem gastos');
-      var show=function(){read.textContent=String(dd).padStart(2,'0')+'/'+String(m).padStart(2,'0')+': '+(v?money(v):'sem gastos');};
+      col.tabIndex=0; col.title=dm(dd,m)+': '+(v?money(v):t('noSpend'));
+      var show=function(){read.textContent=dm(dd,m)+': '+(v?money(v):t('noSpend'));};
       col.onclick=show; col.onfocus=show; col.onmouseenter=show;
       dbars.appendChild(col);
     })(dd);}
@@ -456,37 +596,37 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
 
     /* calendário de calor + dias da semana */
     var duo=el('div','duo'), cal=el('div','card'), cg=el('div','cal');
-    cal.appendChild(el('h3',null,'Mapa de calor do mês'));
-    ['S','T','Q','Q','S','S','D'].forEach(function(h){cg.appendChild(el('div','h',h))});
+    cal.appendChild(el('h3',null,t('heatH')));
+    t('cal').forEach(function(h){cg.appendChild(el('div','h',h))});
     var off=(new Date(y,m-1,1).getDay()+6)%7, mx=0;
     for(var i=0;i<off;i++) cg.appendChild(el('div',null,'')).style.visibility='hidden';
     Object.keys(byDay).forEach(function(k){mx=Math.max(mx,byDay[k])});
     for(var d=1;d<=dim;d++){
       var key=monEl.value+'-'+String(d).padStart(2,'0'), v=byDay[key]||0, c=el('div',null,String(d));
-      if(v){var t=v/mx; c.style.background='rgba(255,61,154,'+(0.18+0.82*t)+')'; c.style.color=t>.55?'#050407':'#ffc2e6'; c.style.boxShadow=t>.7?'0 0 14px rgba(255,61,154,.6)':'none'; c.title=d+'/'+m+': '+money(v);}
+      if(v){var k=v/mx; c.style.background='rgba(255,61,154,'+(0.18+0.82*k)+')'; c.style.color=k>.55?'#050407':'#ffc2e6'; c.style.boxShadow=k>.7?'0 0 14px rgba(255,61,154,.6)':'none'; c.title=dm(d,m)+': '+money(v);}
       cg.appendChild(c);
     }
     cal.appendChild(cg);
     var wkc=el('div','card'), wk=el('div','wk'), wsum=[0,0,0,0,0,0,0];
-    wkc.appendChild(el('h3',null,'Em que dia da semana você gasta'));
+    wkc.appendChild(el('h3',null,t('wkH')));
     list.forEach(function(e){wsum[(new Date(e.d+'T00:00:00').getDay()+6)%7]+=e.a});
     var wmax=Math.max.apply(null,wsum), wi=wsum.indexOf(wmax);
     wsum.forEach(function(v,i){
       var col=el('div',wmax>0&&i===wi?'mx':null), b=el('i');
-      b.style.height=(wmax?v/wmax*100:0)*0.8+'%'; b.title=WD[i]+': '+money(v);
-      col.appendChild(b); col.appendChild(el('span',null,WD[i])); wk.appendChild(col);
+      b.style.height=(wmax?v/wmax*100:0)*0.8+'%'; b.title=t('wd')[i]+': '+money(v);
+      col.appendChild(b); col.appendChild(el('span',null,t('wd')[i])); wk.appendChild(col);
     });
     wkc.appendChild(wk); duo.appendChild(cal); duo.appendChild(wkc); box.appendChild(duo);
 
     /* leituras */
-    var ins=el('ul','ins'), ic=el('div','card'); ic.appendChild(el('h3',null,'Leituras do mês'));
+    var ins=el('ul','ins'), ic=el('div','card'); ic.appendChild(el('h3',null,t('insH')));
     if(list.length){
       var ks=Object.keys(totals).sort(function(a,b){return totals[b]-totals[a]}), lead=ks[0];
-      ins.appendChild(el('li',null,'Seu segmento líder no dia a dia é '+lead+', com '+pct(totals[lead]/dTotal*100)+' dos gastos registrados.'));
-      if(wmax>0) ins.appendChild(el('li',null,'Você gasta mais '+WDX[wi]+': '+money(wsum[wi])+' no mês.'));
-      ins.appendChild(el('li',null,'Cortar 10% de '+lead+' liberaria '+money(totals[lead]*0.1)+' por mês, ou '+money(totals[lead]*1.2)+' em um ano.'));
-      if(salary&&fixedTotal>0) ins.appendChild(el('li',null,'As despesas fixas ocupam '+pct(fixedTotal/salary*100)+' do salário; o dia a dia, '+pct(dTotal/salary*100)+'.'));
-    }else ins.appendChild(el('li',null,'Registre gastos na aba "Gastos do dia a dia" para ver as leituras.'));
+      ins.appendChild(el('li',null,t('ins1',lead,pct(totals[lead]/dTotal*100))));
+      if(wmax>0) ins.appendChild(el('li',null,t('ins2',t('wdx')[wi],money(wsum[wi]))));
+      ins.appendChild(el('li',null,t('ins3',lead,money(totals[lead]*0.1),money(totals[lead]*1.2))));
+      if(salary&&fixedTotal>0) ins.appendChild(el('li',null,t('ins4',pct(fixedTotal/salary*100),pct(dTotal/salary*100))));
+    }else ins.appendChild(el('li',null,t('ins0',t('tabDia'))));
     ic.appendChild(ins); box.appendChild(ic);
   }
 
@@ -512,7 +652,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     var a=parse($('dAmt').value);
     if(!a){$('dAmt').focus();return;}
     var d=$('dDate').value||iso(new Date());
-    var seg=$('dSeg').value.trim()||'Outros', desc=$('dDesc').value.trim();
+    var seg=$('dSeg').value.trim()||t('segList')[6], desc=$('dDesc').value.trim();
     var cur=editId&&daily.filter(function(i){return i.id===editId})[0];
     if(cur){cur.d=d; cur.s=seg; cur.t=desc; cur.a=a; endEdit();}
     else{
@@ -544,12 +684,12 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     var r=new FileReader();
     r.onload=function(){
       try{apply(JSON.parse(r.result)); save(); refresh();}
-      catch(e){alert('Arquivo de backup inválido.');}
+      catch(e){alert(t('backupBad'));}
     };
     r.readAsText(f); this.value='';
   };
   $('wipe').onclick=function(){
-    if(!confirm('Apagar salário, despesas e gastos salvos neste navegador?')) return;
+    if(!confirm(t('wipeAsk'))) return;
     try{localStorage.removeItem(KEY)}catch(e){}
     apply(null); refresh();
   };
@@ -562,9 +702,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
   $('install').onclick=function(){
     var h=$('hint');
     if(promptEv){promptEv.prompt();promptEv.userChoice.then(function(){promptEv=null;});h.hidden=true;return;}
-    h.textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)?
-      'No iPhone ou iPad: toque em Compartilhar e depois em Adicionar à Tela de Início.':
-      'Neste navegador: abra o menu e escolha Instalar app (ou Adicionar à tela inicial).';
+    h.textContent=t(/iphone|ipad|ipod/i.test(navigator.userAgent)?'iosHint':'otherHint');
     h.hidden=!h.hidden;
   };
   if('serviceWorker' in navigator&&location.protocol!=='file:') navigator.serviceWorker.register('sw.js').catch(function(){});
@@ -572,7 +710,8 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
   /* ---------- início ---------- */
   var today=new Date();
   $('dDate').value=iso(today); monEl.value=iso(today).slice(0,7);
-  apply(load()); refresh();
+  $('lang').onchange=function(){setLang(this.value)};
+  applyI18n(); apply(load()); refresh();
 })();
 </script>
 </body>
