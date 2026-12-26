@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Salário e despesas</title>
 <meta name="description" content="Veja quanto por cento do seu salário vai para cada despesa e registre seus gastos diários.">
-<meta name="theme-color" content="#050407">
+<meta name="theme-color" content="#050407" id="themec">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('salario-despesas-v1-theme')==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -21,9 +22,23 @@
   --ink:#050407; --panel:#0e0b10; --line:#2b2330;
   --pink:#ff8fc9; --pink-3:#ff3d9a; --pink-4:#ffc2e6;
   --text:#f6edf1; --muted:#a8979f; --warn:#ffb0c8;
+  --track:#1b141e; --cell:#161118; --cellt:#6b5b64; --bara:#120e14; --barb:#17121a; --wkbar:#5a2a45;
   --display:'Unbounded','Arial Black',system-ui,sans-serif;
   --body:'Sora',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
+:root{color-scheme:dark}
+:root[data-theme=light]{
+  color-scheme:light;
+  --ink:#fff6fa; --panel:#ffffff; --line:#f1d3e2;
+  --pink:#d4126f; --pink-3:#ff3d9a; --pink-4:#ffd3e9;
+  --text:#25141d; --muted:#7d6573; --warn:#c4204f;
+  --track:#f6dbe8; --cell:#fbeaf2; --cellt:#b89aab; --bara:#fdeef5; --barb:#fbe5ef; --wkbar:#f3bdd6;
+}
+:root[data-theme=light] h1,:root[data-theme=light] .ringc b,:root[data-theme=light] .big,:root[data-theme=light] .stat.total b{text-shadow:none}
+:root[data-theme=light] .btn{box-shadow:0 6px 18px rgba(212,18,111,.25)}
+:root[data-theme=light] .btn:hover{background:#b30f5d}
+:root[data-theme=light] .btn.ghost,:root[data-theme=light] .btn.ghost:hover{background:none;box-shadow:none}
+:root[data-theme=light] .seg,:root[data-theme=light] .track i{box-shadow:none}
 *{box-sizing:border-box}
 html{background:var(--ink)}
 body{
@@ -38,7 +53,13 @@ main{max-width:860px;margin:0 auto;padding:calc(56px + env(safe-area-inset-top))
 h1{font-family:var(--display);font-weight:600;font-size:clamp(1.7rem,5.2vw,3rem);line-height:1.1;letter-spacing:-.03em;margin:0 0 14px;color:var(--pink);text-shadow:0 0 22px rgba(255,95,175,.55)}
 h2{font-family:var(--display);font-weight:600;font-size:clamp(1.2rem,3.4vw,1.7rem);letter-spacing:-.02em;margin:0 0 8px;color:var(--pink)}
 .lead{max-width:46ch;color:var(--muted);margin:0 0 44px}
-.topbar{display:flex;justify-content:flex-end;margin-bottom:18px}
+.topbar{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:18px}
+.iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--ink);color:var(--pink);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.iconbtn:hover{border-color:var(--pink);box-shadow:0 0 16px rgba(255,95,175,.35)}
+.iconbtn svg{width:18px;height:18px}
+.i-moon{display:none}
+:root[data-theme=light] .i-sun{display:none}
+:root[data-theme=light] .i-moon{display:block}
 .tabs{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:36px}
 .tablist{display:flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--panel);max-width:100%;overflow-x:auto}
 .tab{border:0;background:none;color:var(--muted);font:400 .92rem var(--body);padding:10px 18px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
@@ -66,23 +87,25 @@ h2{font-family:var(--display);font-weight:600;font-size:clamp(1.2rem,3.4vw,1.7re
 .ib svg{width:18px;height:18px}
 .dbars{display:flex;align-items:flex-end;gap:3px}
 .dbars>div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;cursor:pointer;font-size:.68rem;color:var(--muted)}
-.dbars .bw{display:flex;align-items:flex-end;width:100%;height:140px}
-.dbars i{display:block;width:100%;border-radius:5px 5px 0 0;background:#5a2a45;min-height:2px;transition:background .2s}
+.dbars .bw{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;width:100%;height:184px}
+.dbars .vl{writing-mode:vertical-rl;transform:rotate(180deg);height:auto;font-size:.66rem;color:var(--text);margin-bottom:3px}
+.wk .vl{font-size:.74rem;color:var(--text)}
+.dbars i{display:block;width:100%;border-radius:5px 5px 0 0;background:var(--wkbar);min-height:2px;transition:background .2s}
 .dbars>div:hover i,.dbars .td i{background:var(--pink)}
 .dbars .mx i{background:var(--pink-3);box-shadow:0 0 16px rgba(255,61,154,.7)}
 .dbars span{height:1em;white-space:nowrap}
 .dread{margin:12px 0 0;color:var(--muted);font-size:.9rem;min-height:1.5em}
-.rk{display:grid;grid-template-columns:130px 1fr 120px;gap:12px;align-items:center;margin:11px 0;font-size:.9rem}
+.rk{display:grid;grid-template-columns:130px 1fr 175px;gap:12px;align-items:center;margin:11px 0;font-size:.9rem}
 .rk em{font-style:normal;text-align:right;color:var(--pink)}
-.track{height:12px;border-radius:99px;background:#1b141e;overflow:hidden}
+.track{height:12px;border-radius:99px;background:var(--track);overflow:hidden}
 .track i{display:block;height:100%;border-radius:99px;box-shadow:0 0 12px rgba(255,95,175,.5)}
 .duo{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.cal div{aspect-ratio:1;border-radius:8px;background:#161118;font-size:.68rem;color:#6b5b64;padding:3px 5px}
+.cal div{aspect-ratio:1;border-radius:8px;background:var(--cell);font-size:.68rem;color:var(--cellt);padding:3px 5px}
 .cal .h{aspect-ratio:auto;background:none;text-align:center;color:var(--muted);padding:0}
 .wk{display:flex;align-items:flex-end;gap:10px;height:150px}
 .wk div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%;font-size:.78rem;color:var(--muted)}
-.wk i{display:block;width:100%;border-radius:8px 8px 0 0;background:#5a2a45;min-height:3px}
+.wk i{display:block;width:100%;border-radius:8px 8px 0 0;background:var(--wkbar);min-height:3px}
 .wk .mx i{background:var(--pink-3);box-shadow:0 0 16px rgba(255,61,154,.7)}
 .ins{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 .ins li{padding-left:22px;position:relative;color:var(--text)}
@@ -90,7 +113,7 @@ h2{font-family:var(--display);font-weight:600;font-size:clamp(1.2rem,3.4vw,1.7re
 @media (max-width:700px){
   .top,.duo{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}
-  .rk{grid-template-columns:90px 1fr 88px;font-size:.82rem}
+  .rk{grid-template-columns:78px 1fr 122px;font-size:.78rem}
   .tab{padding:9px 13px;font-size:.85rem}
 }
 
@@ -98,10 +121,10 @@ h2{font-family:var(--display);font-weight:600;font-size:clamp(1.2rem,3.4vw,1.7re
 .salary:focus-within{border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,95,175,.12),0 0 40px rgba(255,95,175,.18)}
 .salary label{font-size:.95rem;color:var(--muted);white-space:nowrap}
 .salary input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--pink);font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,5vw,2.4rem);text-align:right}
-select,input[type=date],input[type=month]{background:var(--ink);color:var(--pink);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;font-size:.9rem;color-scheme:dark}
+select,input[type=date],input[type=month]{background:var(--ink);color:var(--pink);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;font-size:.9rem}
 
 .bar-wrap{margin:34px 0 10px}
-.bar{display:flex;height:44px;border-radius:999px;overflow:hidden;border:1px solid var(--line);background:repeating-linear-gradient(135deg,#120e14 0 8px,#17121a 8px 16px)}
+.bar{display:flex;height:44px;border-radius:999px;overflow:hidden;border:1px solid var(--line);background:repeating-linear-gradient(135deg,var(--bara) 0 8px,var(--barb) 8px 16px)}
 .seg{height:100%;box-shadow:0 0 18px rgba(255,95,175,.35);min-width:0;transition:width .45s cubic-bezier(.2,.8,.2,1);border-right:2px solid var(--ink)}
 .seg:last-child{border-right:0}
 .summary{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:16px;color:var(--muted);font-size:.95rem}
@@ -163,7 +186,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
 </head>
 <body>
 <main>
-  <div class="topbar"><select id="lang" aria-label="Idioma" data-i18n-aria="langLabel"><option value="pt">Português (BR)</option><option value="es">Español</option><option value="en">English</option></select></div>
+  <div class="topbar"><button class="iconbtn" id="theme" type="button"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button><select id="lang" aria-label="Idioma" data-i18n-aria="langLabel"><option value="pt">Português (BR)</option><option value="es">Español</option><option value="en">English</option></select></div>
   <h1 data-i18n="h1">Para onde vai o seu salário?</h1>
   <p class="lead" data-i18n="lead">Informe o salário, as despesas fixas e os gastos do dia a dia. A calculadora mostra quanto por cento cada coisa ocupa.</p>
 
@@ -238,7 +261,12 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
 
 <script>
 (function(){
-  var COLORS=['#ff8fc9','#ff3d9a','#ffc2e6','#d92d86','#ff6eb4','#c8a2ff','#8f6bff','#ffe3f1','#a3216a','#e9b8ff'];
+  var PAL={
+    dark:['#ff8fc9','#ff3d9a','#ffc2e6','#d92d86','#ff6eb4','#c8a2ff','#8f6bff','#ffe3f1','#a3216a','#e9b8ff'],
+    light:['#d4126f','#ff3d9a','#ff8fc9','#a3216a','#ff6eb4','#8f6bff','#c8a2ff','#ffb3d6','#7a1850','#b66bff']
+  };
+  function isLight(){return document.documentElement.dataset.theme==='light'}
+  function colorOf(i){var a=PAL[isLight()?'light':'dark']; return a[i%a.length]}
   var KEY='salario-despesas-v1';
 
   /* ---------- idiomas ---------- */
@@ -246,7 +274,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
   pt:{
     title:"Salário e despesas", metaDesc:"Veja quanto do salário vai para cada despesa e registre seus gastos diários.",
     h1:"Para onde vai o seu salário?", lead:"Informe o salário, as despesas fixas e os gastos do dia a dia. A calculadora mostra quanto por cento cada coisa ocupa.",
-    langLabel:"Idioma", tabsLabel:"Seções", tabCalc:"Calculadora", tabDia:"Gastos do dia a dia", tabDash:"Dashboard", month:"Mês",
+    langLabel:"Idioma", themeLight:"Usar tema claro", themeDark:"Usar tema escuro", tabsLabel:"Seções", tabCalc:"Calculadora", tabDia:"Gastos do dia a dia", tabDash:"Dashboard", month:"Mês",
     install:"Instalar app", installShort:"Instalar", salary:"Salário", currency:"Moeda", zero:"0,00", barLabel:"Divisão do salário entre as despesas",
     spent:"Gasto", totalL:"Total", left:"Sobra", fixedH:"Despesas fixas", addExpense:"Adicionar despesa",
     calcNote:"A barra e o total incluem os gastos do dia a dia do mês escolhido.",
@@ -275,7 +303,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
   es:{
     title:"Salario y gastos", metaDesc:"Mira qué parte del salario se va en cada gasto y registra tus gastos diarios.",
     h1:"¿A dónde va tu salario?", lead:"Indica tu salario, los gastos fijos y los gastos del día a día. La calculadora muestra qué porcentaje ocupa cada cosa.",
-    langLabel:"Idioma", tabsLabel:"Secciones", tabCalc:"Calculadora", tabDia:"Gastos del día a día", tabDash:"Panel", month:"Mes",
+    langLabel:"Idioma", themeLight:"Usar tema claro", themeDark:"Usar tema oscuro", tabsLabel:"Secciones", tabCalc:"Calculadora", tabDia:"Gastos del día a día", tabDash:"Panel", month:"Mes",
     install:"Instalar app", installShort:"Instalar", salary:"Salario", currency:"Moneda", zero:"0,00", barLabel:"Reparto del salario entre los gastos",
     spent:"Gastado", totalL:"Total", left:"Sobra", fixedH:"Gastos fijos", addExpense:"Añadir gasto",
     calcNote:"La barra y el total incluyen los gastos del día a día del mes elegido.",
@@ -304,7 +332,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
   en:{
     title:"Salary and expenses", metaDesc:"See how much of your salary goes to each expense and log your daily spending.",
     h1:"Where does your salary go?", lead:"Enter your salary, fixed expenses and day-to-day spending. The calculator shows what percentage each one takes up.",
-    langLabel:"Language", tabsLabel:"Sections", tabCalc:"Calculator", tabDia:"Daily spending", tabDash:"Dashboard", month:"Month",
+    langLabel:"Language", themeLight:"Switch to light theme", themeDark:"Switch to dark theme", tabsLabel:"Sections", tabCalc:"Calculator", tabDia:"Daily spending", tabDash:"Dashboard", month:"Month",
     install:"Install app", installShort:"Install", salary:"Salary", currency:"Currency", zero:"0.00", barLabel:"How the salary is split across expenses",
     spent:"Spent", totalL:"Total", left:"Left", fixedH:"Fixed expenses", addExpense:"Add expense",
     calcNote:"The bar and total include the daily spending of the selected month.",
@@ -341,6 +369,10 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     var v=I[LANG][k]; if(v==null) v=I.pt[k];
     if(typeof v==='string') for(var i=1;i<arguments.length;i++) (function(n,a){v=v.replace('{'+n+'}',function(){return a})})(i-1,arguments[i]);
     return v;
+  }
+  function short(v){
+    if(!v) return '';
+    return new Intl.NumberFormat(LOC[LANG],v>=10000?{notation:'compact',maximumFractionDigits:1}:{maximumFractionDigits:v>=100?0:1}).format(v);
   }
   function cap(x){return x.charAt(0).toUpperCase()+x.slice(1)}
   function dm(d,m){d=String(d).padStart(2,'0'); m=String(m).padStart(2,'0'); return LANG==='en'?m+'/'+d:d+'/'+m}
@@ -388,17 +420,16 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
 
   /* ---------- despesas fixas ---------- */
   function addRow(name,amt){
-    var color=COLORS[count++%COLORS.length];
+    var ci=count++;
     var row=document.createElement('div'); row.className='row';
     row.innerHTML='<span class="dot"></span>'+
       '<input class="f nm" type="text">'+
       '<input class="f amt" type="text" inputmode="decimal" autocomplete="off">'+
       '<span class="pct">0%</span>'+
       '<button class="rm" type="button">×</button>';
-    row.querySelector('.dot').style.background=color;
     row.querySelector('.nm').value=name||'';
     row.querySelector('.amt').value=amt||'';
-    row._color=color; labelRow(row);
+    row._ci=ci; labelRow(row);
     row.querySelector('.rm').onclick=function(){row.remove();refresh();};
     rowsEl.appendChild(row);
     return row;
@@ -426,7 +457,12 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     var dl=$('segs'); dl.innerHTML=''; t('segList').forEach(function(n){var o=document.createElement('option'); o.value=n; dl.appendChild(o)});
     [].slice.call(rowsEl.children).forEach(labelRow);
     if(editId) $('dAdd').textContent=t('saveEdit');
-    $('hint').hidden=true; $('lang').value=LANG;
+    $('hint').hidden=true; $('lang').value=LANG; labelTheme();
+  }
+  function labelTheme(){var x=t(isLight()?'themeDark':'themeLight'); $('theme').setAttribute('aria-label',x); $('theme').title=x;}
+  function setTheme(th){
+    document.documentElement.dataset.theme=th; try{localStorage.setItem(KEY+'-theme',th)}catch(e){}
+    $('themec').content=th==='light'?'#fff6fa':'#050407'; labelTheme(); refresh();
   }
   function setLang(l){
     LANG=l; try{localStorage.setItem(LKEY,l)}catch(e){}
@@ -437,7 +473,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
   function segs(){
     var list=[]; daily.forEach(function(e){if(list.indexOf(e.s)<0) list.push(e.s)}); return list;
   }
-  function segColor(s){return COLORS[(5+segs().indexOf(s))%COLORS.length]}
+  function segColor(s){return colorOf(5+segs().indexOf(s))}
 
   function renderDaily(){
     var month=monEl.value, salary=parse(salaryEl.value);
@@ -497,7 +533,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     rows.forEach(function(r){
       var v=parse(r.querySelector('.amt').value); total+=v;
       r.querySelector('.pct').textContent=salary?pct(v/salary*100):'—';
-      items.push({v:v,color:r._color,name:r.querySelector('.nm').value||t('expDefault')});
+      r.querySelector('.dot').style.background=colorOf(r._ci); items.push({v:v,color:colorOf(r._ci),name:r.querySelector('.nm').value||t('expDefault')});
     });
     var fixedTotal=total;
     Object.keys(totals).forEach(function(s){
@@ -536,7 +572,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     /* anel + ritmo */
     var ratio=salary?total/salary:0, circ=2*Math.PI*70, dash=Math.min(ratio,1)*circ;
     var top=el('div','top'), ring=el('div','card ring');
-    ring.innerHTML='<svg viewBox="0 0 180 180" role="img" aria-label="'+t('ringAria')+'"><circle cx="90" cy="90" r="70" fill="none" stroke="#1b141e" stroke-width="16"/><circle cx="90" cy="90" r="70" fill="none" stroke="'+(ratio>1?'#ffb0c8':'#ff3d9a')+'" stroke-width="16" stroke-linecap="round" stroke-dasharray="'+dash+' '+circ+'" transform="rotate(-90 90 90)" style="filter:drop-shadow(0 0 8px #ff3d9a)"/></svg>';
+    ring.innerHTML='<svg viewBox="0 0 180 180" role="img" aria-label="'+t('ringAria')+'"><circle cx="90" cy="90" r="70" fill="none" style="stroke:var(--track)" stroke-width="16"/><circle cx="90" cy="90" r="70" fill="none" style="stroke:'+(ratio>1?'var(--warn)':'var(--pink-3)')+';filter:drop-shadow(0 0 8px var(--pink-3))" stroke-width="16" stroke-linecap="round" stroke-dasharray="'+dash+' '+circ+'" transform="rotate(-90 90 90)"/></svg>';
     var rc=el('div','ringc'); rc.appendChild(el('b',null,salary?pct(ratio*100):'—')); rc.appendChild(el('span',null,t('ringTxt'))); ring.appendChild(rc);
     var run=el('div','card run'); run.appendChild(el('h3',null,t('paceH')));
     var big,sub;
@@ -564,7 +600,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     box.appendChild(st);
 
     /* ranking */
-    var rank=[{n:cap(t('stFixed')),v:fixedTotal,c:COLORS[0]}];
+    var rank=[{n:cap(t('stFixed')),v:fixedTotal,c:colorOf(0)}];
     Object.keys(totals).forEach(function(k){rank.push({n:k,v:totals[k],c:segColor(k)})});
     rank=rank.filter(function(r){return r.v>0}).sort(function(a,b){return b.v-a.v});
     var rk=el('div','card'); rk.appendChild(el('h3',null,t('rankH')));
@@ -573,7 +609,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
       var row=el('div','rk'), tr=el('div','track'), bar=el('i');
       bar.style.width=(r.v/rank[0].v*100)+'%'; bar.style.background=r.c; tr.appendChild(bar);
       row.appendChild(el('span',null,r.n)); row.appendChild(tr);
-      row.appendChild(el('em',null,salary?pct(r.v/salary*100):money(r.v))); rk.appendChild(row);
+      row.appendChild(el('em',null,money(r.v)+(salary?' · '+pct(r.v/salary*100):''))); rk.appendChild(row);
     });
     box.appendChild(rk);
 
@@ -585,7 +621,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     for(var dd=1;dd<=dim;dd++){(function(dd){
       var key=monEl.value+'-'+String(dd).padStart(2,'0'), v=byDay[key]||0;
       var col=el('div',v&&v===dbm?'mx':(key===todayKey?'td':null)), bw=el('div','bw'), bi=el('i');
-      bi.style.height=Math.max(2,dbm?v/dbm*140:0)+'px'; bw.appendChild(bi);
+      bi.style.height=Math.max(2,dbm?v/dbm*140:0)+'px'; bw.appendChild(el('span','vl',short(v))); bw.appendChild(bi);
       col.appendChild(bw); col.appendChild(el('span',null,(dd===1||dd%5===0)?String(dd):''));
       col.tabIndex=0; col.title=dm(dd,m)+': '+(v?money(v):t('noSpend'));
       var show=function(){read.textContent=dm(dd,m)+': '+(v?money(v):t('noSpend'));};
@@ -603,7 +639,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     Object.keys(byDay).forEach(function(k){mx=Math.max(mx,byDay[k])});
     for(var d=1;d<=dim;d++){
       var key=monEl.value+'-'+String(d).padStart(2,'0'), v=byDay[key]||0, c=el('div',null,String(d));
-      if(v){var k=v/mx; c.style.background='rgba(255,61,154,'+(0.18+0.82*k)+')'; c.style.color=k>.55?'#050407':'#ffc2e6'; c.style.boxShadow=k>.7?'0 0 14px rgba(255,61,154,.6)':'none'; c.title=dm(d,m)+': '+money(v);}
+      if(v){var k=v/mx; c.style.background='rgba(255,61,154,'+(0.18+0.82*k)+')'; c.style.color=k>.55?(isLight()?'#fff':'#050407'):(isLight()?'#8a1250':'#ffc2e6'); c.style.boxShadow=k>.7?'0 0 14px rgba(255,61,154,.6)':'none'; c.title=dm(d,m)+': '+money(v);}
       cg.appendChild(c);
     }
     cal.appendChild(cg);
@@ -613,8 +649,8 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     var wmax=Math.max.apply(null,wsum), wi=wsum.indexOf(wmax);
     wsum.forEach(function(v,i){
       var col=el('div',wmax>0&&i===wi?'mx':null), b=el('i');
-      b.style.height=(wmax?v/wmax*100:0)*0.8+'%'; b.title=t('wd')[i]+': '+money(v);
-      col.appendChild(b); col.appendChild(el('span',null,t('wd')[i])); wk.appendChild(col);
+      b.style.height=(wmax?v/wmax*100:0)*0.68+'%'; b.title=t('wd')[i]+': '+money(v);
+      col.appendChild(el('span','vl',short(v))); col.appendChild(b); col.appendChild(el('span',null,t('wd')[i])); wk.appendChild(col);
     });
     wkc.appendChild(wk); duo.appendChild(cal); duo.appendChild(wkc); box.appendChild(duo);
 
@@ -711,6 +747,8 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
   var today=new Date();
   $('dDate').value=iso(today); monEl.value=iso(today).slice(0,7);
   $('lang').onchange=function(){setLang(this.value)};
+  $('theme').onclick=function(){setTheme(isLight()?'dark':'light')};
+  $('themec').content=isLight()?'#fff6fa':'#050407';
   applyI18n(); apply(load()); refresh();
 })();
 </script>
