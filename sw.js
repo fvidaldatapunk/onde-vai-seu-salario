@@ -1,4 +1,4 @@
-const VERSION='salario-despesas-v6';
+const VERSION='salario-despesas-v7';
 const CORE=['./','./index.html','./manifest.webmanifest','./icons/icon.svg','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png'];
 
 self.addEventListener('install',e=>{
