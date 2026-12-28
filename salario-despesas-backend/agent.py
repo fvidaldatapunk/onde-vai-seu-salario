@@ -50,7 +50,7 @@ def get_chat():
     global _chat
     if _chat is None:
         _chat = ChatGroq(
-            model=os.getenv("MODEL", "llama-3.3-70b-versatile"),
+            model=os.getenv("MODEL", "llama-3.1-8b-instant"),
             temperature=0.6,
             max_tokens=400,
             timeout=30,
