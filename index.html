@@ -1010,7 +1010,8 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
       aiHist=aiHist.slice(-8); addAgent(resp.split(/\n{2,}/).map(P));
     },function(err){
       d.remove();
-      var note=P(t(err&&err.status===429?'aiBusy':'aiDown'));
+      var code=err&&err.status?'HTTP '+err.status:err&&err.name==='AbortError'?'timeout':err&&err.message==='empty'?'resposta vazia':'rede/CORS';
+      var note=P(t(err&&err.status===429?'aiBusy':'aiDown')+' ['+code+']');
       if(text) addAgent([note].concat(answerFor(text))); else {addAgent([note]); greet();}
     }).then(function(){aiBusy=false});
   }
