@@ -49,13 +49,23 @@ def get_chat():
     """Cria o cliente só na primeira chamada, para o servidor subir mesmo sem a chave."""
     global _chat
     if _chat is None:
-        _chat = ChatGroq(
-            model=os.getenv("MODEL", "llama-3.1-8b-instant"),
+        # O Groq aposenta modelos de tempos em tempos. Para trocar de modelo, basta mudar a variável MODEL no Render.
+        modelo = os.getenv("MODEL", "openai/gpt-oss-120b")
+        base = dict(
+            model=modelo,
             temperature=0.6,
-            max_tokens=400,
+            max_tokens=int(os.getenv("MAX_TOKENS", "1000")),
             timeout=30,
             max_retries=1,
         )
+        try:
+            if modelo.startswith("openai/gpt-oss"):
+                # Esses modelos "pensam" antes de responder; esforço baixo deixa a resposta rápida e curta.
+                _chat = ChatGroq(reasoning_effort=os.getenv("REASONING_EFFORT", "low"), **base)
+            else:
+                _chat = ChatGroq(**base)
+        except Exception:  # versão da biblioteca sem esse parâmetro: segue sem ele
+            _chat = ChatGroq(**base)
     return _chat
 
 

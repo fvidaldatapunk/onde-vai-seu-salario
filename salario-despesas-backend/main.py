@@ -1,3 +1,4 @@
+import logging
 import os
 import time
 from collections import defaultdict, deque
@@ -9,6 +10,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
 
 import agent
+
+log = logging.getLogger("assistente")
 
 # Endereços (origens) do site que podem chamar o serviço, separados por vírgula.
 # Exemplo: https://seu-usuario.github.io   (sem barra no fim e sem o caminho do repositório)
@@ -122,8 +125,10 @@ def chat(req: ChatIn, request: Request):
         resposta = agent.conversar(
             req.resumo.model_dump(), req.texto, [m.model_dump() for m in req.historico]
         )
-    except Exception as e:  # não registramos o conteúdo das conversas
-        if getattr(e, "status_code", None) == 429:
+    except Exception as e:  # registramos só o tipo do erro, nunca o conteúdo das conversas
+        status = getattr(e, "status_code", None)
+        log.warning("Falha na IA: %s status=%s msg=%s", type(e).__name__, status, str(e)[:200])
+        if status == 429:
             raise HTTPException(status_code=429, detail="busy")
         raise HTTPException(status_code=502, detail="ai_error")
     return {"resposta": str(resposta)[:1500]}
