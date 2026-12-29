@@ -178,14 +178,9 @@ h2{font-family:var(--display);font-weight:600;font-size:clamp(1.2rem,3.4vw,1.7re
 .agin input{flex:1;border:1px solid var(--line);border-radius:999px;padding:9px 14px;background:var(--ink)}
 .agin .btn{padding:9px 16px}
 .agnote{margin:0;padding:0 16px 12px;color:var(--muted);font-size:.7rem}
-.aitog{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:none;color:var(--muted);border-radius:999px;padding:5px 11px;font:inherit;font-size:.74rem;cursor:pointer}
-.aitog[hidden]{display:none}
-.aitog .sw{width:22px;height:12px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}
-.aitog .sw::after{content:"";position:absolute;top:2px;left:2px;width:8px;height:8px;border-radius:50%;background:var(--muted);transition:transform .2s,background .2s}
-.aitog[aria-pressed=true]{color:var(--pink);border-color:var(--pink)}
-.aitog[aria-pressed=true] .sw{background:var(--pink-3)}
-.aitog[aria-pressed=true] .sw::after{transform:translateX(10px);background:#fff}
 .b .acts{margin-top:8px;flex-wrap:wrap}
+.linkbtn{background:none;border:0;padding:0;color:var(--pink);font:inherit;text-decoration:underline;cursor:pointer}
+.linkbtn[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.dots i{animation:none}}
 @media (max-width:700px){
   .agent{right:0;left:0;bottom:0;width:auto;height:84vh;height:84dvh;border-radius:24px 24px 0 0}
@@ -383,7 +378,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
 
 <button class="fab" id="agBtn" type="button" aria-haspopup="dialog" aria-controls="agent" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span data-i18n="agBtn">Assistente</span></button>
 <section class="agent" id="agent" role="dialog" aria-label="Assistente financeiro" data-i18n-aria="agTitle" hidden>
-  <header class="agh"><span class="agav"></span><div><strong data-i18n="agTitle">Assistente financeiro</strong><small data-i18n="agSub">Análises feitas no seu aparelho, sem IA externa</small></div><button class="aitog" id="agAi" type="button" aria-pressed="false" data-i18n-label="aiTitle" aria-label="Conversar com IA" hidden><span class="sw"></span><span data-i18n="aiTag">IA</span></button><button class="rm" id="agClose" type="button" aria-label="Fechar" data-i18n-label="agClose">×</button></header>
+  <header class="agh"><span class="agav"></span><div><strong data-i18n="agTitle">Assistente financeiro</strong><small data-i18n="agSub">Análises feitas no seu aparelho, sem IA externa</small></div><button class="rm" id="agClose" type="button" aria-label="Fechar" data-i18n-label="agClose">×</button></header>
   <div class="msgs" id="msgs" role="log" aria-live="polite"></div>
   <div class="qchips">
     <button class="qc" type="button" data-q="sum" data-i18n="cSum">Resumo do mês</button>
@@ -394,7 +389,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     <button class="qc" type="button" data-q="sim" data-i18n="cSim">E se eu cortar 20%?</button>
   </div>
   <div class="agin"><input id="agIn" type="text" data-i18n-ph="agPh" placeholder="Pergunte ou toque numa sugestão" autocomplete="off"><button class="btn" id="agSend" type="button" data-i18n="agSend">Enviar</button></div>
-  <p class="agnote" data-i18n="agNote">Sugestões gerais, que não substituem um profissional financeiro.</p>
+  <p class="agnote"><span data-i18n="agNote">Sugestões gerais, que não substituem um profissional financeiro.</span> <button class="linkbtn" id="agRevoke" type="button" data-i18n="aiRevoke" hidden>Parar de enviar dados à IA</button></p>
 </section>
 
 <script>
@@ -421,7 +416,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     editNote:"Editando um gasto. Altere os campos e toque em Salvar alteração.",
     fDate:"Data", fSeg:"Segmento", fDesc:"Descrição", fAmt:"Valor", segPh:"Ex.: Alimentação", descPh:"Ex.: Supermercado",
     register:"Registrar", saveEdit:"Salvar alteração", cancel:"Cancelar", exp:"Exportar backup", imp:"Importar backup", wipe:"Apagar tudo",
-    footer:"Nenhum servidor recebe seus dados, a menos que você ative a IA no assistente. Eles ficam salvos só neste navegador, neste aparelho. Para guardar uma cópia ou levar para outro aparelho, use Exportar e Importar backup.",
+    footer:"Seus dados ficam salvos só neste navegador, neste aparelho. Ao usar o assistente de IA, um resumo numérico do mês é enviado a um serviço externo para gerar as respostas; nada mais sai do aparelho. Para guardar uma cópia ou levar para outro aparelho, use Exportar e Importar backup.",
     segList:["Alimentação","Transporte","Lazer","Saúde","Casa","Compras","Outros"], defRows:["Aluguel","Alimentação","Transporte"],
     expName:"Nome da despesa", expAmt:"Valor da despesa", rmExpense:"Remover despesa", expDefault:"Despesa",
     noEntries:"Nenhum gasto registrado neste mês.", edit:"Editar", editAria:"Editar gasto", remove:"Remover", rmAria:"Remover gasto",
@@ -438,7 +433,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     cal:["S","T","Q","Q","S","S","D"], wd:["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"], wdx:["às segundas","às terças","às quartas","às quintas","às sextas","aos sábados","aos domingos"],
     ins0:"Registre gastos na aba “{0}” para ver as leituras.", ins1:"Seu segmento líder no dia a dia é {0}, com {1} dos gastos registrados.",
     ins2:"Você gasta mais {0}: {1} no mês.", ins3:"Cortar 10% de {0} liberaria {1} por mês, ou {2} em um ano.", ins4:"As despesas fixas ocupam {0} do salário; o dia a dia, {1}.",
-    agBtn:"Assistente", agTitle:"Assistente financeiro", agSub:"Análises feitas no seu aparelho, sem IA externa", agClose:"Fechar", agPh:"Pergunte ou toque numa sugestão", agSend:"Enviar",
+    agBtn:"Assistente", agTitle:"Assistente financeiro", agSub:"Assistente com IA, a partir do resumo do seu mês", agClose:"Fechar", agPh:"Pergunte ou toque numa sugestão", agSend:"Enviar",
     agNote:"Sugestões gerais, que não substituem um profissional financeiro.",
     cSum:"Resumo do mês", cSave:"Onde posso economizar?", cCmp:"Comparar com o mês passado", cOdd:"Gastos fora do padrão", cGoal:"Metas de economia", cSim:"E se eu cortar 20%?",
     agHi:"Olá! Estou analisando os seus números de {0}. O que você quer ver?",
@@ -464,11 +459,8 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     aUnknown:"Não entendi bem. Posso mostrar um resumo, onde economizar, comparar com o mês passado, gastos fora do padrão, metas e simulações, ou dizer quanto você gastou em um segmento (por exemplo, “{0}”).",
     kSum:["resumo","situacao","como estou","visao geral","total"], kSave:["economi","poup","cortar","reduzir"], kCmp:["compar","mes passado","anterior"],
     kOdd:["fora do padrao","incomum","anormal","estranho","atipic"], kGoal:["meta","objetivo","guardar"], kSim:["e se","simul","cenario"],
-    aiTag:"IA", aiTitle:"Conversar com IA",
-    aiAsk:"Para conversar com a IA, o app envia um resumo do mês (totais, percentuais e os nomes dos segmentos e das despesas fixas) a um serviço externo, que usa um modelo de linguagem para responder. As descrições dos gastos não são enviadas. Você pode desligar quando quiser. Ativar?",
-    aiYes:"Sim, ativar", aiNo:"Agora não",
-    aiOn:"IA ativada. Escreva sua pergunta. Os botões de sugestão continuam usando as regras do app, direto no seu aparelho.",
-    aiOff:"IA desligada. Voltei às regras do app, que rodam no seu aparelho.",
+    aiAsk:"Este assistente usa inteligência artificial. Para responder, o app envia um resumo do mês (totais, percentuais e os nomes dos segmentos e das despesas fixas) a um serviço externo, que usa um modelo de linguagem. As descrições dos gastos não são enviadas. Você pode revogar quando quiser. Continuar?",
+    aiYes:"Sim, continuar", aiNoMsg:"Tudo bem. Sem enviar o resumo do mês, eu não consigo responder. Se mudar de ideia, é só mandar a pergunta de novo.", aiRevoke:"Parar de enviar dados à IA", aiRevoked:"Pronto: não vou mais enviar o resumo do mês à IA. Para voltar a conversar, será preciso aceitar de novo.", aiNo:"Agora não",
     aiDown:"Não consegui falar com a IA agora, então respondi com as regras do app:", aiBusy:"A IA está com muitos pedidos no momento, então respondi com as regras do app:",
     tabBudget:"Orçamento", leadDash:"Totais e análises do mês escolhido: para onde o dinheiro foi, ritmo e padrões de gasto.", leadSimple:"Uma calculadora comum para as contas do dia a dia. Funciona também pelo teclado.",
     menu:"Menu", kHist:"Histórico", kNoHist:"Nenhum cálculo ainda.", kClearH:"Limpar histórico", kCopy:"Copiar resultado", kCopied:"Copiado!", kErr:"Erro",
@@ -485,7 +477,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     editNote:"Editando un gasto. Cambia los campos y pulsa Guardar cambios.",
     fDate:"Fecha", fSeg:"Categoría", fDesc:"Descripción", fAmt:"Importe", segPh:"Ej.: Alimentación", descPh:"Ej.: Supermercado",
     register:"Registrar", saveEdit:"Guardar cambios", cancel:"Cancelar", exp:"Exportar copia", imp:"Importar copia", wipe:"Borrar todo",
-    footer:"Ningún servidor recibe tus datos, salvo que actives la IA en el asistente. Se guardan solo en este navegador, en este dispositivo. Para guardar una copia o llevarla a otro dispositivo, usa Exportar e Importar copia.",
+    footer:"Tus datos se guardan solo en este navegador, en este dispositivo. Al usar el asistente de IA, un resumen numérico del mes se envía a un servicio externo para generar las respuestas; nada más sale del dispositivo. Para guardar una copia o llevarla a otro dispositivo, usa Exportar e Importar copia.",
     segList:["Alimentación","Transporte","Ocio","Salud","Hogar","Compras","Otros"], defRows:["Alquiler","Alimentación","Transporte"],
     expName:"Nombre del gasto", expAmt:"Importe del gasto", rmExpense:"Quitar gasto", expDefault:"Gasto",
     noEntries:"Ningún gasto registrado este mes.", edit:"Editar", editAria:"Editar gasto", remove:"Quitar", rmAria:"Quitar gasto",
@@ -502,7 +494,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     cal:["L","M","X","J","V","S","D"], wd:["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"], wdx:["los lunes","los martes","los miércoles","los jueves","los viernes","los sábados","los domingos"],
     ins0:"Registra gastos en la pestaña «{0}» para ver las lecturas.", ins1:"Tu categoría líder en el día a día es {0}, con el {1} de los gastos registrados.",
     ins2:"Gastas más {0}: {1} en el mes.", ins3:"Recortar un 10 % de {0} liberaría {1} al mes, o {2} en un año.", ins4:"Los gastos fijos ocupan el {0} del salario; el día a día, el {1}.",
-    agBtn:"Asistente", agTitle:"Asistente financiero", agSub:"Análisis hechos en tu dispositivo, sin IA externa", agClose:"Cerrar", agPh:"Pregunta o toca una sugerencia", agSend:"Enviar",
+    agBtn:"Asistente", agTitle:"Asistente financiero", agSub:"Asistente con IA, a partir del resumen de tu mes", agClose:"Cerrar", agPh:"Pregunta o toca una sugerencia", agSend:"Enviar",
     agNote:"Sugerencias generales, no sustituyen a un profesional financiero.",
     cSum:"Resumen del mes", cSave:"¿Dónde puedo ahorrar?", cCmp:"Comparar con el mes pasado", cOdd:"Gastos fuera de lo normal", cGoal:"Metas de ahorro", cSim:"¿Y si recorto un 20 %?",
     agHi:"¡Hola! Estoy analizando tus números de {0}. ¿Qué quieres ver?",
@@ -528,11 +520,8 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     aUnknown:"No lo he entendido bien. Puedo mostrarte un resumen, dónde ahorrar, comparar con el mes pasado, gastos inusuales, metas y simulaciones, o decirte cuánto gastaste en una categoría (por ejemplo, «{0}»).",
     kSum:["resumen","situacion","como voy","vision general","total"], kSave:["ahorr","recort","reduc","econom"], kCmp:["compar","mes pasado","anterior"],
     kOdd:["fuera de lo normal","inusual","raro","atipic","anormal"], kGoal:["meta","objetivo"], kSim:["y si","simul","escenario"],
-    aiTag:"IA", aiTitle:"Conversar con IA",
-    aiAsk:"Para conversar con la IA, la app envía un resumen del mes (totales, porcentajes y los nombres de las categorías y de los gastos fijos) a un servicio externo, que usa un modelo de lenguaje para responder. Las descripciones de los gastos no se envían. Puedes desactivarlo cuando quieras. ¿Activar?",
-    aiYes:"Sí, activar", aiNo:"Ahora no",
-    aiOn:"IA activada. Escribe tu pregunta. Los botones de sugerencia siguen usando las reglas de la app, directamente en tu dispositivo.",
-    aiOff:"IA desactivada. He vuelto a las reglas de la app, que funcionan en tu dispositivo.",
+    aiAsk:"Este asistente usa inteligencia artificial. Para responder, la app envía un resumen del mes (totales, porcentajes y los nombres de las categorías y de los gastos fijos) a un servicio externo, que usa un modelo de lenguaje. Las descripciones de los gastos no se envían. Puedes revocarlo cuando quieras. ¿Continuar?",
+    aiYes:"Sí, continuar", aiNoMsg:"Está bien. Sin enviar el resumen del mes no puedo responder. Si cambias de idea, vuelve a enviar la pregunta.", aiRevoke:"Dejar de enviar datos a la IA", aiRevoked:"Listo: ya no enviaré el resumen del mes a la IA. Para volver a conversar tendrás que aceptar otra vez.", aiNo:"Ahora no",
     aiDown:"No pude hablar con la IA ahora, así que respondí con las reglas de la app:", aiBusy:"La IA tiene muchas peticiones ahora, así que respondí con las reglas de la app:",
     tabBudget:"Presupuesto", leadDash:"Totales y análisis del mes elegido: a dónde fue el dinero, ritmo y patrones de gasto.", leadSimple:"Una calculadora común para las cuentas del día a día. También funciona con el teclado.",
     menu:"Menú", kHist:"Historial", kNoHist:"Todavía no hay cálculos.", kClearH:"Borrar historial", kCopy:"Copiar resultado", kCopied:"¡Copiado!", kErr:"Error",
@@ -549,7 +538,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     editNote:"Editing an expense. Change the fields and tap Save changes.",
     fDate:"Date", fSeg:"Category", fDesc:"Description", fAmt:"Amount", segPh:"E.g. Food", descPh:"E.g. Groceries",
     register:"Add", saveEdit:"Save changes", cancel:"Cancel", exp:"Export backup", imp:"Import backup", wipe:"Delete everything",
-    footer:"No server receives your data unless you turn on the AI in the assistant. It is saved only in this browser, on this device. To keep a copy or move it to another device, use Export and Import backup.",
+    footer:"Your data is saved only in this browser, on this device. When you use the AI assistant, a numeric summary of the month is sent to an external service to generate the replies; nothing else leaves the device. To keep a copy or move it to another device, use Export and Import backup.",
     segList:["Food","Transport","Leisure","Health","Home","Shopping","Other"], defRows:["Rent","Food","Transport"],
     expName:"Expense name", expAmt:"Expense amount", rmExpense:"Remove expense", expDefault:"Expense",
     noEntries:"No expenses logged this month.", edit:"Edit", editAria:"Edit expense", remove:"Remove", rmAria:"Remove expense",
@@ -566,7 +555,7 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     cal:["M","T","W","T","F","S","S"], wd:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], wdx:["on Mondays","on Tuesdays","on Wednesdays","on Thursdays","on Fridays","on Saturdays","on Sundays"],
     ins0:"Log expenses in the “{0}” tab to see insights.", ins1:"Your top daily category is {0}, with {1} of logged spending.",
     ins2:"You spend the most {0}: {1} this month.", ins3:"Cutting 10% of {0} would free up {1} a month, or {2} a year.", ins4:"Fixed expenses take {0} of your salary; daily spending, {1}.",
-    agBtn:"Assistant", agTitle:"Financial assistant", agSub:"Analysis done on your device, no external AI", agClose:"Close", agPh:"Ask, or tap a suggestion", agSend:"Send",
+    agBtn:"Assistant", agTitle:"Financial assistant", agSub:"AI assistant, working from your month’s summary", agClose:"Close", agPh:"Ask, or tap a suggestion", agSend:"Send",
     agNote:"General suggestions, not a substitute for a financial professional.",
     cSum:"Month summary", cSave:"Where can I save?", cCmp:"Compare with last month", cOdd:"Unusual expenses", cGoal:"Savings goals", cSim:"What if I cut 20%?",
     agHi:"Hi! I’m looking at your numbers for {0}. What would you like to see?",
@@ -592,11 +581,8 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     aUnknown:"I didn’t quite get that. I can show a summary, where to save, a comparison with last month, unusual expenses, goals and simulations, or tell you how much you spent in a category (for example, “{0}”).",
     kSum:["summary","overview","how am i","status","total"], kSave:["save","saving","cut","reduce"], kCmp:["compar","last month","previous"],
     kOdd:["unusual","odd","abnormal","outlier","strange"], kGoal:["goal","target"], kSim:["what if","simulat","scenario"],
-    aiTag:"AI", aiTitle:"Chat with AI",
-    aiAsk:"To chat with the AI, the app sends a summary of the month (totals, percentages and the names of your categories and fixed expenses) to an external service that uses a language model to reply. Expense descriptions are not sent. You can turn it off any time. Turn it on?",
-    aiYes:"Yes, turn on", aiNo:"Not now",
-    aiOn:"AI is on. Type your question. The suggestion buttons still use the app’s rules, right on your device.",
-    aiOff:"AI is off. I’m back to the app’s rules, which run on your device.",
+    aiAsk:"This assistant uses artificial intelligence. To reply, the app sends a summary of the month (totals, percentages and the names of your categories and fixed expenses) to an external service that uses a language model. Expense descriptions are not sent. You can revoke this any time. Continue?",
+    aiYes:"Yes, continue", aiNoMsg:"That’s fine. Without sending the month’s summary I can’t answer. If you change your mind, just ask again.", aiRevoke:"Stop sending data to the AI", aiRevoked:"Done: I will no longer send your month’s summary to the AI. To chat again, you’ll need to accept once more.", aiNo:"Not now",
     aiDown:"I couldn’t reach the AI right now, so I answered with the app’s rules:", aiBusy:"The AI is getting a lot of requests right now, so I answered with the app’s rules:",
     tabBudget:"Budget", leadDash:"Totals and analysis for the selected month: where the money went, pace and spending patterns.", leadSimple:"A regular calculator for everyday sums. It also works with your keyboard.",
     menu:"Menu", kHist:"History", kNoHist:"No calculations yet.", kClearH:"Clear history", kCopy:"Copy result", kCopied:"Copied!", kErr:"Error",
@@ -1050,23 +1036,23 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     setTimeout(function(){d.remove(); addAgent(fn());},380);
   }
   function greet(){addAgent([P(t('agHi',mlabel(monEl.value)))])}
-  function agentReset(){msgsEl.innerHTML=''; aiHist=[]; if(!$('agent').hidden) greet();}
+  function agentReset(){msgsEl.innerHTML=''; aiHist=[]; aiAsking=false; if(!$('agent').hidden) greet();}
   function agentOpen(on){
     $('agent').hidden=!on; $('agBtn').setAttribute('aria-expanded',on);
-    if(on){if(!msgsEl.children.length) greet(); $('agIn').focus();}
+    if(on){aiPaint(); if(!msgsEl.children.length) greet(); $('agIn').focus();}
   }
   $('agBtn').onclick=function(){agentOpen($('agent').hidden)};
   $('agClose').onclick=function(){agentOpen(false);$('agBtn').focus()};
   [].forEach.call(document.querySelectorAll('.qc'),function(b){
-    b.onclick=function(){var q=b.getAttribute('data-q'); reply(b.textContent,function(){return INTENTS[q](ctx())})};
+    b.onclick=function(){var q=b.getAttribute('data-q'); ask(b.textContent,function(){return INTENTS[q](ctx())})};
   });
   function sendTxt(){
     var v=$('agIn').value.trim(); if(!v) return; $('agIn').value='';
-    if(aiOn) aiReply(v); else reply(v,function(){return answerFor(v)});
+    ask(v);
   }
 
   /* ---------- IA opcional (serviço externo; desligada por padrão) ---------- */
-  var AIKEY=KEY+'-ai', aiOn=false, aiHist=[], aiBusy=false;
+  var AIKEY=KEY+'-ai', aiHist=[], aiBusy=false, aiAsking=false;
   function r2(n){return Math.round(n*100)/100}
   function aiConsented(){try{return localStorage.getItem(AIKEY)==='1'}catch(e){return false}}
   function aiSummary(c){
@@ -1091,33 +1077,34 @@ footer{margin-top:48px;color:var(--muted);font-size:.85rem;max-width:62ch}
     .then(function(r){clearTimeout(to); if(!r.ok){var e=new Error('http'); e.status=r.status; throw e;} return r.json()})
     .then(function(j){var x=String(j.resposta||'').trim(); if(!x) throw new Error('empty'); return x});
   }
-  function aiReply(text){
+  function aiReply(text,fb,silent){
     if(aiBusy) return; aiBusy=true;
-    if(text) addUser(text);
+    if(!silent) addUser(text);
     var d=el('div','b a'); d.innerHTML='<div class="dots"><i></i><i></i><i></i></div>'; msgsEl.appendChild(d); toEnd();
     aiCall(text).then(function(resp){
-      d.remove(); if(text) aiHist.push({role:'user',text:text}); aiHist.push({role:'assistant',text:resp});
-      aiHist=aiHist.slice(-8); addAgent(resp.split(/\n{2,}/).map(P));
+      d.remove(); aiHist.push({role:'user',text:text},{role:'assistant',text:resp}); aiHist=aiHist.slice(-8);
+      addAgent(resp.split(/\n{2,}/).map(P));
     },function(err){
       d.remove();
       var code=err&&err.status?'HTTP '+err.status:err&&err.name==='AbortError'?'timeout':err&&err.message==='empty'?'resposta vazia':'rede/CORS';
-      var note=P(t(err&&err.status===429?'aiBusy':'aiDown')+' ['+code+']');
-      if(text) addAgent([note].concat(answerFor(text))); else {addAgent([note]); greet();}
+      addAgent([P(t(err&&err.status===429?'aiBusy':'aiDown')+' ['+code+']')].concat(fb()));
     }).then(function(){aiBusy=false});
   }
-  function aiPaint(){$('agAi').setAttribute('aria-pressed',aiOn)}
-  function aiTurnOn(){aiOn=true; aiPaint(); addAgent([P(t('aiOn'))]); aiReply('');}
-  if(AI_URL) $('agAi').hidden=false;
-  $('agAi').onclick=function(){
-    if(aiOn){aiOn=false; aiHist=[]; aiPaint(); addAgent([P(t('aiOff'))]); return;}
-    if(aiConsented()){aiTurnOn(); return;}
+  function aiPaint(){$('agRevoke').hidden=!(AI_URL&&aiConsented())}
+  function ask(text,fb){
+    fb=fb||function(){return answerFor(text)};
+    if(!AI_URL){reply(text,fb); return;}
+    if(aiBusy||aiAsking) return;
+    if(aiConsented()){aiReply(text,fb); return;}
+    aiAsking=true; addUser(text);
     var b=el('div','b a'), row=el('div','acts'), yes=el('button','qc',t('aiYes')), no=el('button','qc',t('aiNo'));
     yes.type=no.type='button';
-    yes.onclick=function(){try{localStorage.setItem(AIKEY,'1')}catch(e){} b.remove(); aiTurnOn();};
-    no.onclick=function(){b.remove()};
+    yes.onclick=function(){try{localStorage.setItem(AIKEY,'1')}catch(e){} b.remove(); aiAsking=false; aiPaint(); aiReply(text,fb,true);};
+    no.onclick=function(){b.remove(); aiAsking=false; addAgent([P(t('aiNoMsg'))]);};
     b.appendChild(el('p',null,t('aiAsk'))); row.appendChild(yes); row.appendChild(no); b.appendChild(row);
     msgsEl.appendChild(b); toEnd();
-  };
+  }
+  $('agRevoke').onclick=function(){try{localStorage.removeItem(AIKEY)}catch(e){} aiHist=[]; aiPaint(); addAgent([P(t('aiRevoked'))]);};
   $('agSend').onclick=sendTxt;
   $('agIn').addEventListener('keydown',function(e){if(e.key==='Enter') sendTxt()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('agent').hidden) agentOpen(false)});
